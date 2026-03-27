@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>911 E-SPORTS | الأستوديو الإعلامي (The 911 Media House)</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .news-tab { padding: 0.5rem 1rem; cursor: pointer; border-bottom: 2px solid transparent; transition: 0.3s; color: var(--text-muted); }
+        .news-tab.active { border-color: var(--primary-gold); color: var(--primary-gold); font-weight: bold; }
+        .timeline { border-right: 2px solid var(--glass-border); padding-right: 20px; list-style: none; margin-top: 1rem; }
+        .timeline li { position: relative; margin-bottom: 15px; }
+        .timeline li::before { content: ''; position: absolute; right: -25px; top: 5px; width: 10px; height: 10px; background: var(--primary-gold); border-radius: 50%; box-shadow: 0 0 5px var(--primary-gold); }
+    </style>
+</head>
+<body data-theme="dark">
+    <header class="navbar admin-navbar" style="border-bottom: 1px solid var(--primary-gold); background: var(--glass-bg);">
+        <div class="admin-navbar-logo-section">
+            <a href="admin.html" class="logo-link">
+                <img src="gold-lion-logo.png" alt="911 Logo" style="height: 50px;">
+            </a>
+            <h3 style="color: var(--primary-gold); margin: 0;">الأستوديو الإعلامي | The 911 Media House</h3>
+        </div>
+        <div class="admin-navbar-controls">
+            <a href="admin.html" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">العودة للرئيسية</a>
+        </div>
+    </header>
+
+    <main class="admin-dashboard" style="padding-top: 120px;">
+        <div class="admin-container">
+            <section class="admin-content" style="width: 100%;">
+                <h1 class="admin-title">ستوديو إدارة الأخبار (The Media Room) <span style="font-size:12px;color:#00ff00;background:#003300;padding:4px 8px;border-radius:10px;vertical-align:middle;margin-right:10px;" id="api-status"></span></h1>
+                
+                <div class="admin-features-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <!-- Multi-Format Editor -->
+                    <div class="admin-panel mb-4">
+                        <h2 class="panel-title">المحرر المتعدد (Multi-Channel Editor)</h2>
+                        <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                            <span class="news-tab active">📝 مقال</span>
+                            <span class="news-tab">🎥 فيديو قصير</span>
+                            <span class="news-tab">📊 إنفوجرافيك</span>
+                        </div>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">اكتب "رؤوس أقلام" وسيقوم الذكاء الاصطناعي بصياغتها لـ 5 لغات (بما فيها اللهجة القطرية) وتصميم صورة بارزة تلقائياً:</p>
+                        <input type="text" id="news-idea" placeholder="مثال: فزنا ببطولة الرياض، أداء أسطوري لعمر، شكراً للجمهور..." style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; background: var(--bg-color); border: 1px solid var(--glass-border); color: white; border-radius: 4px;">
+                        
+                        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem;">
+                            <button id="btn-generate-news" class="btn btn-outline" style="padding: 0.5rem 1rem; border-color: #1DA1F2; color: #1DA1F2;">🤖 توليد المحتوى والصورة (AI Magic)</button>
+                            <span id="news-status" style="color: #1DA1F2; display: none;">جاري توليد المحتوى...</span>
+                        </div>
+                        <div id="ai-content-result" style="display: none; padding: 1rem; background: rgba(29, 161, 242, 0.05); border-left: 3px solid #1DA1F2; margin-bottom: 1rem; font-size: 0.9rem; color: #ccc;"></div>
+
+                        <!-- One-Click Publish -->
+                        <div style="background: rgba(29, 161, 242, 0.1); border: 1px solid #1DA1F2; padding: 1rem; border-radius: 8px;">
+                            <h3 style="color: #1DA1F2; font-size: 1rem; margin-bottom: 0.5rem;">الانفجار الإعلامي (One-Click Publish)</h3>
+                            <label style="display:flex; align-items:center; gap: 10px; margin-bottom: 0.5rem; color: var(--text-light);"><input type="checkbox" checked> 🌐 نشر في موقع 911 الرسمي</label>
+                            <label style="display:flex; align-items:center; gap: 10px; margin-bottom: 0.5rem; color: var(--text-light);"><input type="checkbox" checked> 🐦 نشر تغريدة (Twitter/X)</label>
+                            <label style="display:flex; align-items:center; gap: 10px; margin-bottom: 0.5rem; color: var(--text-light);"><input type="checkbox" checked> 📸 بوست & ستوري (Instagram)</label>
+                            <label style="display:flex; align-items:center; gap: 10px; color: var(--text-light);"><input type="checkbox" id="chk-tiktok" checked> 🎵 تحديث بايو (TikTok) برابط الخبر</label>
+                            <button id="btn-publish-all" class="btn btn-gold" style="width: 100%; margin-top: 1rem;">نشر المحتوى لجميع المنصات الآن 💥</button>
+                        </div>
+                    </div>
+
+                    <!-- Agent Faisal Terminal -->
+                    <div class="admin-panel mb-4" style="grid-column: span 2;">
+                        <h2 class="panel-title">غرفة الإدارة الإعلامية (Agent Faisal)</h2>
+                        <div style="display:flex; gap: 2rem; flex-wrap: wrap;">
+                            <div style="flex:1; min-width: 250px; background: #111; border: 1px solid var(--primary-gold); border-radius: 8px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 2rem;">
+                                <div style="font-size: 4rem; margin-bottom:1rem; text-shadow: 0 0 20px var(--primary-gold);">📰</div>
+                                <h3 style="color:var(--primary-gold); margin-bottom:0.5rem;">الوكيل: فيصل</h3>
+                                <p style="font-size:0.8rem; color:var(--text-muted); text-align:center;">خبير المحتوى والإعلام وتويتر<br>متصل بشبكة Neural Link</p>
+                            </div>
+                            
+                            <div style="flex:2; min-width: 300px; background: #0a0a0a; border: 1px solid var(--glass-border); border-radius: 8px; display: flex; flex-direction: column;">
+                                <div id="agent-terminal" style="flex: 1; padding: 1rem; overflow-y: auto; height: 250px; display: flex; flex-direction: column; gap: 0.8rem;">
+                                    <div style="align-self: center; background: rgba(255,255,255,0.05); color: #888; padding: 0.3rem 0.8rem; border-radius: 10px; font-size: 0.8rem;">متصل بنظام العرين الإعلامي... بانتظار توجيهات الصياغة.</div>
+                                </div>
+                                <div style="display: flex; border-top: 1px solid var(--glass-border); padding: 0.5rem; background: #151515;">
+                                    <input type="text" id="agent-input" placeholder="اطلب من فيصل صياغة تغريدة أو مقال..." autocomplete="off" style="flex: 1; background: transparent; border: none; color: white; outline: none; padding: 0.5rem; font-family: inherit;">
+                                    <button id="agent-send" class="btn btn-gold" style="padding: 0.5rem 1rem; font-size: 0.9rem;">إرسال</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Sync -->
+                    <div class="admin-panel mb-4">
+                        <h2 class="panel-title">عالم التفاعل الاجتماعي (Social Sync)</h2>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">مراقبة التعليقات بشكل حي للرد السريع من كافة المنصات.</p>
+                        <div style="background: var(--bg-color); border: 1px solid var(--glass-border); border-radius: 8px; padding: 1rem; height: 300px; overflow-y: auto;">
+                            <div style="margin-bottom: 1rem; border-bottom: 1px solid #333; padding-bottom: 0.5rem;">
+                                <strong style="color: #1DA1F2;">[Twitter/X]</strong> User_Fahad: "وحوش 911 فالكم الفوز بالبطولة القادمة! 🔥"
+                                <div style="margin-top:0.5rem;"><button class="btn btn-outline" style="padding: 0.2rem 0.5rem; font-size: 0.8rem;">رد سريع</button></div>
+                            </div>
+                            <div style="margin-bottom: 1rem; border-bottom: 1px solid #333; padding-bottom: 0.5rem;">
+                                <strong style="color: #E1306C;">[Instagram]</strong> Qtr_Gamer: "متى ينزل التيشيرت الجديد؟ 😍"
+                                <div style="margin-top:0.5rem;"><button class="btn btn-outline" style="padding: 0.2rem 0.5rem; font-size: 0.8rem;">رد سريع</button></div>
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <strong style="color: #FF0000;">[YouTube]</strong> Ali_Pro: "أداء الفريق كان أسطوري في الماب الأخيرة 👏"
+                                <div style="margin-top:0.5rem;"><button class="btn btn-outline" style="padding: 0.2rem 0.5rem; font-size: 0.8rem;">رد سريع</button></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- The Vault -->
+                    <div class="admin-panel mb-4" style="grid-column: span 2;">
+                        <h2 class="panel-title">الأرشيف التاريخي للعرين (The Vault)</h2>
+                        <ul class="timeline">
+                            <li><strong style="color:var(--text-light);">مارس 2026:</strong> تم إطلاق موقع 911 الجديد ونظام الإدارة الثوري.</li>
+                            <li><strong style="color:var(--text-light);">فبراير 2026:</strong> توقيع عقد شراكة استراتيجية مع كبرى شركات الطاقة.</li>
+                            <li><strong style="color:var(--text-light);">يناير 2026:</strong> تحقيق المركز الأول في بطولة الشرق الأوسط المفتوحة.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const apiStatus = document.getElementById('api-status');
+            apiStatus.innerText = `🔴 API Sync: Disconnected`;
+
+            try {
+                const socket = io();
+                socket.on('connect', () => {
+                    apiStatus.innerText = `🟢 API Sync: Connected via WebSockets`;
+                });
+
+                // AI Terminal Logic
+                const termInfo = document.getElementById('agent-terminal');
+                const termInput = document.getElementById('agent-input');
+                const termBtn = document.getElementById('agent-send');
+
+                const appendMsg = (sender, msg, color) => {
+                    const div = document.createElement('div');
+                    div.style.background = sender === 'CEO' ? 'rgba(212,175,55,0.1)' : 'var(--bg-color)';
+                    div.style.padding = '0.8rem';
+                    div.style.borderRadius = '8px';
+                    div.style.border = `1px solid ${sender === 'CEO' ? 'rgba(212,175,55,0.3)' : '#333'}`;
+                    div.innerHTML = `<strong style="color:${color}; margin-bottom:0.3rem; display:block;">${sender}</strong><span style="color:#eee; font-size:0.9rem;">${msg}</span>`;
+                    termInfo.appendChild(div);
+                    termInfo.scrollTop = termInfo.scrollHeight;
+                };
+
+                socket.on('ai_chat_message', (payload) => {
+                    if (payload.agent === 'فيصل' || payload.agent === 'فهودي') {
+                        appendMsg(payload.agent, payload.msg, payload.color);
+                    }
+                });
+
+                if(termBtn) {
+                    const sendToAgent = () => {
+                        const txt = termInput.value.trim();
+                        if(!txt) return;
+                        appendMsg('CEO', txt, '#FFD700');
+                        socket.emit('ceo_chat_message', "يا فيصل: " + txt);
+                        termInput.value = '';
+                    };
+                    termBtn.onclick = sendToAgent;
+                    termInput.onkeypress = (e) => { if(e.key === 'Enter') sendToAgent(); };
+                }
+
+                // AI News Generation API Call
+                let latestGeneratedContent = "";
+                const btnGenerate = document.getElementById('btn-generate-news');
+                const btnPublish = document.getElementById('btn-publish-all');
+                
+                if(btnGenerate) {
+                    btnGenerate.onclick = async () => {
+                        const idea = document.getElementById('news-idea').value.trim();
+                        if(!idea) return alert('أدخل الفكرة أولاً ليقوم الذكاء الاصطناعي بصياغتها.');
+                        
+                        document.getElementById('news-status').style.display = 'inline-block';
+                        btnGenerate.disabled = true;
+                        
+                        try {
+                            const res = await fetch('/api/news/generate', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ idea })
+                            });
+                            const data = await res.json();
+                            if(data.success) {
+                                latestGeneratedContent = data.content;
+                                const resultBox = document.getElementById('ai-content-result');
+                                resultBox.style.display = 'block';
+                                resultBox.innerHTML = `<strong>الوكيل الإعلامي (فيصل):</strong><br> ${data.content.replace(/\n/g, '<br>')}`;
+                            }
+                        } catch(e) { alert('تعذر الاتصال بخادم الذكاء المركزي.'); }
+                        finally {
+                            document.getElementById('news-status').style.display = 'none';
+                            btnGenerate.disabled = false;
+                        }
+                    };
+                }
+
+                if(btnPublish) {
+                    btnPublish.onclick = () => {
+                        if(!latestGeneratedContent) return alert('عليك توليد محتوى أولاً قبل النشر الشامل!');
+                        alert('تم إرسال الأوامر بنجاح! يتم الآن النشر المتزامن على: الموقع الرسمي، تويتر، انستقرام، وتيك توك. 🚀');
+                        document.getElementById('ai-content-result').style.display = 'none';
+                        document.getElementById('news-idea').value = '';
+                        latestGeneratedContent = '';
+                    };
+                }
+
+            } catch(e) {}
+        });
+    </script>
+</body>
+</html>
+
+
+

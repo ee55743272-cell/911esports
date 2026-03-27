@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>911 E-SPORTS | طاقم العمل (Human Capital)</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+    <header class="navbar admin-navbar" style="border-bottom: 1px solid var(--primary-gold); background: var(--glass-bg);">
+        <div class="admin-navbar-logo-section">
+            <a href="admin.html" class="logo-link"><img src="gold-lion-logo.png" alt="911 Logo" style="height: 50px;"></a>
+            <h3 style="color: var(--primary-gold); margin: 0;">طاقم العمل | Human Capital Universe</h3>
+        </div>
+        <div class="admin-navbar-controls">
+            <a href="admin.html" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">العودة للرئيسية</a>
+        </div>
+    </header>
+
+    <main class="admin-dashboard" style="padding-top: 120px;">
+            <section class="admin-content" style="width: 100%;">
+                <h1 class="admin-title">إدارة أبطال 911 (Human Capital Universe) <span style="font-size:12px;color:#00ff00;background:#003300;padding:4px 8px;border-radius:10px;vertical-align:middle;margin-right:10px;" id="api-status"></span></h1>
+                
+                <div class="admin-features-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <!-- Agent Saud Terminal -->
+                    <div class="admin-panel mb-4" style="grid-column: span 2;">
+                        <h2 class="panel-title">غرفة الموارد البشرية (Agent Saud)</h2>
+                        <div style="display:flex; gap: 2rem; flex-wrap: wrap;">
+                            <div style="flex:1; min-width: 250px; background: #111; border: 1px solid #FFC107; border-radius: 8px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 2rem;">
+                                <div style="font-size: 4rem; margin-bottom:1rem; text-shadow: 0 0 20px #FFC107;">👥</div>
+                                <h3 style="color:#FFC107; margin-bottom:0.5rem;">الوكيل: سعود</h3>
+                                <p style="font-size:0.8rem; color:var(--text-muted); text-align:center;">مدير طاقم العمل والموارد (Neural Link)</p>
+                            </div>
+                            
+                            <div style="flex:2; min-width: 300px; background: #0a0a0a; border: 1px solid var(--glass-border); border-radius: 8px; display: flex; flex-direction: column;">
+                                <div id="agent-terminal" style="flex: 1; padding: 1rem; overflow-y: auto; height: 250px; display: flex; flex-direction: column; gap: 0.8rem;">
+                                    <div style="align-self: center; background: rgba(255,255,255,0.05); color: #888; padding: 0.3rem 0.8rem; border-radius: 10px; font-size: 0.8rem;">متصل بالنظام الإداري... جاهز لتوظيف أو تقييم أي موظف أو لاعب.</div>
+                                </div>
+                                <div style="display: flex; border-top: 1px solid var(--glass-border); padding: 0.5rem; background: #151515;">
+                                    <input type="text" id="agent-input" placeholder="اطلب من سعود تقرير عن الموظفين..." autocomplete="off" style="flex: 1; background: transparent; border: none; color: white; outline: none; padding: 0.5rem; font-family: inherit;">
+                                    <button id="agent-send" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem; border-color:#FFC107; color:#FFC107;">إرسال لسعود</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 911 Task Force AI -->
+                    <div class="admin-panel mb-4">
+                        <h2 class="panel-title">قوة المهام الذكية (911 Task Force AI)</h2>
+                        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">نظام تتبع مهام يرصد الإنجاز والتأخير ويحسب المكافآت أو الخصومات آلياً.</p>
+                        <div style="display:flex; flex-direction:column; gap:1rem;">
+                            <!-- Task 1 -->
+                            <div style="background:rgba(76,175,80,0.1); border:1px solid #4CAF50; padding:1rem; border-radius:8px;">
+                                <h4 style="color:var(--text-light); margin:0 0 0.5rem 0;">تصميم موشن جرافيك البطولة</h4>
+                                <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-muted);">
+                                    <span>المسؤول: فريق التصميم</span>
+                                    <span style="color:#4CAF50;">تم التسليم قبل الموعد بـ 24 ساعة ✔️</span>
+                                </div>
+                                <p style="color:#4CAF50; font-size:0.8rem; margin-top:0.5rem; font-weight:bold;">+ إضافة 5% مكافأة أداء تلقائية لراتب المصمم.</p>
+                            </div>
+
+                            <!-- Task 2 -->
+                            <div style="background:rgba(255,76,76,0.1); border:1px solid #ff4c4c; padding:1rem; border-radius:8px;">
+                                <h4 style="color:var(--text-light); margin:0 0 0.5rem 0;">تجهيز ستوديو البث</h4>
+                                <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-muted);">
+                                    <span>المسؤول: فريق الـ IT</span>
+                                    <span style="color:#ff4c4c;">متأخر 3 ساعات ⚠️</span>
+                                </div>
+                                <button class="btn btn-outline" style="width:100%; margin-top:0.8rem; border-color:#ff4c4c; color:#ff4c4c; padding:0.3rem;" onclick="alert('النظام الذكي:\nبسبب التأخير المتكرر، تم الخصم من مكافأة فريق الـ IT وإرسال إنذار أتوماتيكي إلى نائب المدير (VP).')">تطبيق الخصم الآلي وإخطار النائب</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Career Path -->
+                    <div class="admin-panel mb-4">
+                        <h2 class="panel-title">مسار النجوم (Player Career Path)</h2>
+                        <div style="background: var(--bg-color); border: 1px solid var(--primary-gold); border-radius: 8px; padding: 1.5rem; position: relative; overflow: hidden;">
+                            <div style="position: absolute; top:0; right:0; background: var(--primary-gold); color: black; padding: 0.2rem 1rem; font-weight: bold; border-radius: 0 0 0 8px;">تنبيه AI 🤖</div>
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-top: 1rem;">
+                                <div style="width: 60px; height: 60px; background: #333; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.5rem;">🎮</div>
+                                <div>
+                                    <h3 style="color: var(--text-light);">اللاعب: F16_Sniper</h3>
+                                    <p style="color: var(--text-muted); font-size: 0.9rem;">يحتاج إلى جلسة تصوير جديدة؛ تحليلات الـ AI تدل أن صوره القديمة لم تعد تجذب المعلنين منذ شهرين.</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline" style="width:100%; margin-top: 1rem;">جدولة جلسة تصوير ودورة إعلامية</button>
+                        </div>
+                    </div>
+
+                    <!-- Smart Payroll -->
+                    <div class="admin-panel mb-4">
+                        <h2 class="panel-title">الرواتب الذكية (Smart Payroll)</h2>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 1rem; background: var(--bg-color); padding: 1rem; border-radius: 8px; border: 1px solid var(--glass-border);">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <strong style="color: var(--text-light);">الراتب الأساسي لـ (Fahad_Pro):</strong>
+                                    <span>$2000</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; color: #4CAF50;">
+                                    <span>مكافأة الأداء (150 Kills بالبطولة +10%):</span>
+                                    <span>+$200</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; color: #4CAF50;">
+                                    <span>مبيعات عبر كود الخصم الشحصي:</span>
+                                    <span>+$150</span>
+                                </div>
+                                <hr style="border-color:#333; margin: 0.5rem 0;">
+                                <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2rem;">
+                                    <span style="color: var(--primary-gold);">القسيمة النهائية المعدة:</span>
+                                    <span style="color: var(--primary-gold);">$2350</span>
+                                </div>
+                            </li>
+                        </ul>
+                        <button class="btn btn-gold" style="width:100%;">اعتماد وقيد الرواتب 💸</button>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const apiStatus = document.getElementById('api-status');
+            apiStatus.innerText = `🔴 API Sync: Disconnected`;
+
+            try {
+                const socket = io();
+                socket.on('connect', () => {
+                    apiStatus.innerText = `🟢 API Sync: Connected via WebSockets`;
+                });
+
+                // AI Terminal Logic
+                const termInfo = document.getElementById('agent-terminal');
+                const termInput = document.getElementById('agent-input');
+                const termBtn = document.getElementById('agent-send');
+
+                const appendMsg = (sender, msg, color) => {
+                    const div = document.createElement('div');
+                    div.style.background = sender === 'CEO' ? 'rgba(212,175,55,0.1)' : 'var(--bg-color)';
+                    div.style.padding = '0.8rem';
+                    div.style.borderRadius = '8px';
+                    div.style.border = `1px solid ${sender === 'CEO' ? 'rgba(212,175,55,0.3)' : '#333'}`;
+                    div.innerHTML = `<strong style="color:${color}; margin-bottom:0.3rem; display:block;">${sender}</strong><span style="color:#eee; font-size:0.9rem;">${msg}</span>`;
+                    termInfo.appendChild(div);
+                    termInfo.scrollTop = termInfo.scrollHeight;
+                };
+
+                socket.on('ai_chat_message', (payload) => {
+                    if (payload.agent === 'سعود' || payload.agent === 'فهودي') {
+                        appendMsg(payload.agent, payload.msg, payload.color);
+                    }
+                });
+
+                if(termBtn) {
+                    const sendToAgent = () => {
+                        const txt = termInput.value.trim();
+                        if(!txt) return;
+                        appendMsg('CEO', txt, '#FFD700');
+                        socket.emit('ceo_chat_message', "يا سعود: " + txt);
+                        termInput.value = '';
+                    };
+                    termBtn.onclick = sendToAgent;
+                    termInput.onkeypress = (e) => { if(e.key === 'Enter') sendToAgent(); };
+                }
+            } catch(e) {}
+        });
+    </script>
+</body>
+</html>
+
+
+

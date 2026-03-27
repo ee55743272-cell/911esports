@@ -1,0 +1,25 @@
+{
+  "name": "911-esports-hq",
+  "version": "1.0.0",
+  "description": "911 E-sports Corporate Hub & Neural Link AI Council",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "vercel": "vercel"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "groq-sdk": "^0.7.0",
+    "sequelize": "^6.37.3",
+    "socket.io": "^4.7.5",
+    "sqlite3": "^5.1.7"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "911 E-sports CEO",
+  "license": "ISC"
+}

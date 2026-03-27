@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>911 E-SPORTS | أستوديو البث (The Broadcast Unit)</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+    <header class="navbar admin-navbar" style="border-bottom: 1px solid var(--primary-gold); background: var(--glass-bg);">
+        <div class="admin-navbar-logo-section">
+            <a href="admin.html" class="logo-link"><img src="gold-lion-logo.png" alt="911 Logo" style="height: 50px;"></a>
+            <h3 style="color: var(--primary-gold); margin: 0;">أستوديو البث | 911 Broadcast Unit</h3>
+        </div>
+        <div class="admin-navbar-controls">
+            <a href="admin.html" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">العودة للرئيسية</a>
+        </div>
+    </header>
+
+    <main class="admin-dashboard" style="padding-top: 120px;">
+        <div class="admin-container">
+            <section class="admin-content" style="width: 100%;">
+                <h1 class="admin-title">غرفة الإخراج (Master Control) <span style="font-size:12px;color:#00ff00;background:#003300;padding:4px 8px;border-radius:10px;vertical-align:middle;margin-right:10px;" id="api-status"></span></h1>
+                
+                <div class="admin-features-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <!-- Agent Nayef Terminal -->
+                    <div class="admin-panel mb-4">
+                        <h2 class="panel-title">غرفة الإخراج والبث (Agent Nayef)</h2>
+                        <div style="display:flex; flex-direction:column; gap: 1rem; border: 1px solid #1DA1F2; border-radius: 8px; padding: 1rem; background: #0a0a0a;">
+                            <div style="display:flex; align-items:center; gap: 1rem;">
+                                <div style="font-size: 3rem; text-shadow: 0 0 15px #1DA1F2;">🎥</div>
+                                <div>
+                                    <h3 style="color:#1DA1F2; margin-bottom:0.2rem;">الوكيل: نايف</h3>
+                                    <p style="font-size:0.8rem; color:var(--text-muted);">مخرج البثوث السحابية والتغطية (Neural Link)</p>
+                                </div>
+                            </div>
+                            
+                            <div id="agent-terminal" style="flex: 1; padding: 1rem; overflow-y: auto; height: 180px; display: flex; flex-direction: column; gap: 0.8rem; background: #111; border: 1px solid var(--glass-border); border-radius: 5px;">
+                                <div style="align-self: center; background: rgba(255,255,255,0.05); color: #888; padding: 0.3rem 0.8rem; border-radius: 10px; font-size: 0.8rem;">متصل عبر السحابة... جاهز للتحكم بجميع الكاميرات والبثوث الخاصة بالعرين.</div>
+                            </div>
+                            
+                            <div style="display: flex; gap: 0.5rem;">
+                                <input type="text" id="agent-input" placeholder="اطلب من نايف تفعيل فلاش إعلاني أو إحصائيات..." autocomplete="off" style="flex: 1; background: #151515; border: 1px solid #333; color: white; outline: none; padding: 0.5rem; font-family: inherit; border-radius:4px;">
+                                <button id="agent-send" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem; border-color:#1DA1F2; color:#1DA1F2;">إرسال لنايف</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fan Engagement -->
+                    <div class="admin-panel mb-4">
+                        <h2 class="panel-title">محرك تفاعل الجمهور (Fan Engagement)</h2>
+                        <div style="display:flex; flex-direction:column; gap:1rem;">
+                            <input type="text" placeholder="سؤال المسابقة السريع..." style="padding:0.8rem; background:var(--bg-color); border:1px solid var(--glass-border); color:white; border-radius:4px;">
+                            <div style="display:flex; gap:1rem;">
+                                <input type="text" placeholder="الإجابة الصحيحة" style="flex:1; padding:0.8rem; background:var(--bg-color); border:1px solid var(--glass-border); color:white; border-radius:4px;">
+                                <select style="padding:0.8rem; background:var(--bg-color); border:1px solid var(--glass-border); color:white; border-radius:4px;">
+                                    <option>الجائزة: كود خصم 50% من المتجر</option>
+                                    <option>الجائزة: *J4J1* 911 'D4(- مجاني</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-gold" style="width:100%;" onclick="alert('تم إطلاق المسابقة في شات Twitch و YouTube!\n\n(المحاكاة: فاز المستخدم xXx_Sniper_xXx)\nتم الإرسال الآلي لكود الجائزة إلى بريده الإلكتروني بنجاح. 🎁')">طرح المسابقة وتوزيع 코د الجائزة آلياً 🚀</button>
+                        </div>
+                    </div>
+
+                    <!-- Viewer Metrics -->
+                    <div class="admin-panel" style="grid-column: span 2;">
+                        <h2 class="panel-title">تحليل المشاهدات المباشر (Viewer Metrics)</h2>
+                        <div style="display:flex; justify-content: space-around; padding: 2rem; background:#111; border-radius:8px; border:1px solid var(--glass-border);">
+                            <div style="text-align:center;">
+                                <div style="font-size:2.5rem; color:#E1306C; font-weight:bold;">45%</div>
+                                <span style="color:var(--text-muted);">السعودية</span>
+                            </div>
+                            <div style="text-align:center;">
+                                <div style="font-size:2.5rem; color:#FFD700; font-weight:bold;">30%</div>
+                                <span style="color:var(--text-muted);">قطر</span>
+                            </div>
+                            <div style="text-align:center;">
+                                <div style="font-size:2.5rem; color:#4CAF50; font-weight:bold;">25%</div>
+                                <span style="color:var(--text-muted);">الكويت</span>
+                            </div>
+                            <div style="width:2px; background:var(--glass-border);"></div>
+                            <div style="text-align:center;">
+                                <div style="font-size:2.5rem; color:#1DA1F2; font-weight:bold;">18-24</div>
+                                <span style="color:var(--text-muted);">الفئة العمرية المسيطرة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const apiStatus = document.getElementById('api-status');
+            apiStatus.innerText = `🔴 API Sync: Disconnected`;
+
+            try {
+                const socket = io();
+                socket.on('connect', () => {
+                    apiStatus.innerText = `🟢 API Sync: Connected via WebSockets`;
+                });
+
+                // AI Terminal Logic
+                const termInfo = document.getElementById('agent-terminal');
+                const termInput = document.getElementById('agent-input');
+                const termBtn = document.getElementById('agent-send');
+
+                const appendMsg = (sender, msg, color) => {
+                    const div = document.createElement('div');
+                    div.style.background = sender === 'CEO' ? 'rgba(212,175,55,0.1)' : 'var(--bg-color)';
+                    div.style.padding = '0.8rem';
+                    div.style.borderRadius = '8px';
+                    div.style.border = `1px solid ${sender === 'CEO' ? 'rgba(212,175,55,0.3)' : '#333'}`;
+                    div.innerHTML = `<strong style="color:${color}; margin-bottom:0.3rem; display:block;">${sender}</strong><span style="color:#eee; font-size:0.9rem;">${msg}</span>`;
+                    termInfo.appendChild(div);
+                    termInfo.scrollTop = termInfo.scrollHeight;
+                };
+
+                socket.on('ai_chat_message', (payload) => {
+                    if (payload.agent === 'نايف' || payload.agent === 'فهودي') {
+                        appendMsg(payload.agent, payload.msg, payload.color);
+                    }
+                });
+
+                if(termBtn) {
+                    const sendToAgent = () => {
+                        const txt = termInput.value.trim();
+                        if(!txt) return;
+                        appendMsg('CEO', txt, '#FFD700');
+                        socket.emit('ceo_chat_message', "يا نايف: " + txt);
+                        termInput.value = '';
+                    };
+                    termBtn.onclick = sendToAgent;
+                    termInput.onkeypress = (e) => { if(e.key === 'Enter') sendToAgent(); };
+                }
+            } catch(e) {}
+        });
+    </script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>911 E-SPORTS | متجر 911</title>
+    <!-- Fallback fonts for Arabic support -->
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google tag (gtag.js) - Analytics Placeholder -->
+    <!-- CEO: استبدل "G-XXXXXXXXXX" بمعرف التتبع الخاص بك من Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+</head>
+<body style="font-family: 'Amiri', sans-serif;">
+    <header class="navbar" style="border-bottom: 1px solid var(--primary-gold); background: var(--glass-bg);">
+        <div class="logo-container" style="display: flex; align-items: center;">
+            <a href="index.html" class="logo-link" style="margin-right: 1rem;">
+                <img src="gold-lion-logo.png" alt="911 Logo" style="height: 50px;">
+            </a>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html#home" data-i18n="nav_home">الرئيسية</a></li>
+                <li><a href="index.html#about" data-i18n="nav_vision">الرؤية</a></li>
+                <li><a href="index.html#gear" data-i18n="nav_gear">العتاد</a></li>
+                <li><a href="index.html#recruitment" data-i18n="nav_recruit">الإنضمام</a></li>
+                <li><button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">☀️</button></li>
+                <li>
+                    <select id="lang-switcher" class="lang-select">
+                        <option value="ar">العربية</option>
+                        <option value="en">English</option>
+                        <option value="de">Deutsch</option>
+                        <option value="fr">Français</option>
+                    </select>
+                </li>
+            </ul>
+        </nav>
+        <div class="menu-toggle">☰</div>
+    </header>
+
+    <main>
+        <section class="store-product fade-in">
+            <div class="product-container">
+                <!-- Product Image Gallery (Left Side) -->
+                <div class="product-gallery">
+                    <div class="main-image blur-intro">
+                        <img src="jersey-911.jpg" alt="قميص 911" class="store-jersey-image" />
+                    </div>
+                </div>
+
+                <!-- Product Details (Right Side) -->
+                <div class="product-info">
+                    <div class="coming-soon-badge-wrapper" style="margin-bottom: 0.5rem;">
+                        <span class="tag" style="position: relative; top: 0; right: 0; display: inline-block;" data-i18n="tag_coming_soon">إصدار قادم / Coming Soon</span>
+                    </div>
+                    <h1 class="product-title heading-speed" data-i18n="product_jersey_title">تيشيرت 911 الشبح</h1>
+                    <p class="product-price" style="font-size: 1.5rem; opacity: 0.6;" data-i18n="product_price_tbd">السعر: لم يحدد بعد</p>
+                    
+                    <p class="product-description" data-i18n="product_jersey_desc_long">صُمم خصيصاً للمهيمنين في ساحة المعركة. أقمشة نخبوية منسوجة بتقنيات متقدمة للتهوية مع تطريز ذهبي يعكس الفخامة والقوة. ارتده واجعل حضورك مرعباً.</p>
+
+                    <div class="product-options">
+                        <div class="option-group">
+                            <label data-i18n="label_size">المقاس:</label>
+                            <div class="size-selector">
+                                <button class="size-btn">S</button>
+                                <button class="size-btn active">M</button>
+                                <button class="size-btn">L</button>
+                                <button class="size-btn">XL</button>
+                                <button class="size-btn">XXL</button>
+                            </div>
+                        </div>
+
+                        <div class="option-group">
+                            <label data-i18n="label_quantity">الكمية:</label>
+                            <div class="quantity-selector">
+                                <button class="qty-btn minus">-</button>
+                                <input type="number" id="qty-input" value="1" min="1" max="10" readonly>
+                                <button class="qty-btn plus">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-actions" style="margin-top: 1rem;">
+                        <button class="btn btn-outline btn-full-width" id="buy-now-btn" disabled style="opacity: 0.5; cursor: not-allowed; border-color: var(--text-muted); color: var(--text-muted);" data-i18n="btn_available_soon">يتوفر قريباً للتسوق</button>
+                        <p class="secure-checkout" style="color: var(--text-muted);" data-i18n="text_stay_tuned">🌟 ترقبوا الإعلان الرسمي< *1B(H' 'D%9D'F 'D13EJ</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://instagram.com/911esports.qa" target="_blank" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="https://twitter.com/911ESPORTS_QA" target="_blank" aria-label="X (Twitter)">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+        </div>
+        <p class="copyright">911E-Sports 2026©</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- Fahoody AI Mascot Widget -->
+    <div class="fahoody-widget">
+        <!-- Chat Window (Hidden by default) -->
+        <div class="fahoody-chat-window" id="fahoody-chat">
+            <div class="fahoody-header">
+                <div class="fahoody-identity">
+                    <img src="./fahoody-logo.jpg" alt="Fahoody" class="fahoody-avatar" style="object-fit: cover;">
+                    <div>
+                        <h4 style="margin: 0; font-size: 1.1rem; color: var(--text-light);" data-i18n="fahoody_name">فهودي</h4>
+                        <span style="font-size: 0.8rem; color: var(--primary-gold);">Smart Assistant</span>
+                    </div>
+                </div>
+                <button class="fahoody-close-btn" id="fahoody-close">&times;</button>
+            </div>
+            <div class="fahoody-messages" id="fahoody-messages">
+                <div class="fahoody-msg fahoody-msg-bot">
+                    <span data-i18n="fahoody_greeting">أهلاً بك في عرين 911 المهيب. أنا فهودي، مساعدك الذكي القنّاص؛ هنا لأرشدك لأقوى أدواتنا وأندر أسرارنا.</span>
+                </div>
+            </div>
+            <div class="fahoody-input-area">
+                <input type="text" id="fahoody-input" class="fahoody-input" data-i18n-placeholder="fahoody_placeholder" placeholder="'3#D AGH/J...">
+                <button id="fahoody-send" class="fahoody-send-btn">➤</button>
+            </div>
+        </div>
+        
+        <!-- Floating Icon -->
+        <button class="fahoody-icon" id="fahoody-toggle" aria-label="Chat with Fahoody">
+            <img src="./fahoody-logo.jpg" alt="Fahoody" class="fahoody-icon-inner" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+            <span class="fahoody-status-dot"></span>
+        </button>
+    </div>
+
+    <!-- Socket.io for Fahoody -->
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script>
+        const IS_LOCAL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:';
+        const socketUrl = IS_LOCAL ? 'http://localhost:5000' : window.location.origin;
+        const socket = window.fahoodiSocket || (socketUrl ? io(socketUrl) : io());
+        window.fahoodiSocket = socket;
+
+        if (!window._fahoodiInlineInit) {
+            window._fahoodiInlineInit = true;
+
+            const fahoodyToggle = document.getElementById('fahoody-toggle');
+            const fahoodyChat = document.getElementById('fahoody-chat');
+            const fahoodyClose = document.getElementById('fahoody-close');
+            const fahoodyInput = document.getElementById('fahoody-input');
+            const fahoodySend = document.getElementById('fahoody-send');
+            const fahoodyMessages = document.getElementById('fahoody-messages');
+
+            fahoodyToggle.addEventListener('click', () => {
+                fahoodyChat.style.display = fahoodyChat.style.display === 'flex' ? 'none' : 'flex';
+            });
+
+            fahoodyClose.addEventListener('click', () => {
+                fahoodyChat.style.display = 'none';
+            });
+
+            const addMessage = (text, sender, streaming = false) => {
+                let msgDiv = fahoodyMessages.lastElementChild;
+                if (!msgDiv || !msgDiv.classList.contains(`fahoody-msg-${sender}`) || !streaming) {
+                    msgDiv = document.createElement('div');
+                    msgDiv.className = `fahoody-msg fahoody-msg-${sender}`;
+                    fahoodyMessages.appendChild(msgDiv);
+                }
+                if (streaming) {
+                    msgDiv.textContent += text + ' ';
+                } else {
+                    msgDiv.textContent = text;
+                }
+                fahoodyMessages.scrollTop = fahoodyMessages.scrollHeight;
+            };
+
+            const sendMessage = () => {
+                const message = fahoodyInput.value.trim();
+                if (!message) return;
+
+                // Check for secret codes
+                if (message === '911-999000') {
+                    addMessage(message, 'user');
+                    fahoodyInput.value = '';
+                    setTimeout(() => {
+                        addMessage('🎯 مرحباً بك يا مدير التسويق! جاري فتح لوحة التحكم الخاصة بالتسويق...', 'bot');
+                        setTimeout(() => {
+                            window.location.href = 'admin-marketing.html';
+                        }, 1500);
+                    }, 300);
+                    return;
+                }
+                if (message === '911-203500') {
+                    addMessage(message, 'user');
+                    fahoodyInput.value = '';
+                    setTimeout(() => {
+                        addMessage('🧭 مرحباً بك يا أستاذ الحارث! جاري فتح لوحة الاستراتيجية والابتكار...', 'bot');
+                        setTimeout(() => {
+                            window.location.href = 'admin-strategy.html';
+                        }, 1500);
+                    }, 300);
+                    return;
+                }
+
+                addMessage(message, 'user');
+                fahoodyInput.value = '';
+                // Send to server (with API fallback)
+                try {
+                    socket.emit('fahoodi_message', { message });
+                } catch (e) {
+                    fetch('/api/fahoodi', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ message })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.type === 'response') {
+                            addMessage(data.message, 'bot');
+                        } else if (data.type === 'admin_redirect') {
+                            addMessage(data.message, 'bot');
+                            setTimeout(() => {
+                                window.location.href = data.page;
+                            }, 1500);
+                        } else if (data.type === 'security') {
+                            addMessage(data.message, 'bot');
+                        }
+                    })
+                    .catch(() => {
+                        addMessage('عذراً، النظام غير متاح حالياً. حاول مرة أخرى لاحقاً.', 'bot');
+                    });
+                }
+            };
+
+            fahoodySend.addEventListener('click', sendMessage);
+            fahoodyInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendMessage();
+            });
+
+            socket.on('fahoodi_response', (data) => {
+                if (data.word) {
+                    addMessage(data.word, 'bot', !data.done);
+                }
+            });
+
+            socket.on('admin_redirect', (data) => {
+                setTimeout(() => {
+                    window.location.href = data.page;
+                }, 1500);
+            });
+        }
+    </script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>911 E-SPORTS | إدارة المتجر (The Retail Empire)</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+    <header class="navbar admin-navbar" style="border-bottom: 1px solid var(--primary-gold); background: var(--glass-bg);">
+        <div class="admin-navbar-logo-section">
+            <a href="admin.html" class="logo-link">
+                <img src="gold-lion-logo.png" alt="911 Logo" style="height: 50px;">
+            </a>
+            <h3 style="color: var(--primary-gold); margin: 0;">إدارة المتجر | The Retail Empire</h3>
+        </div>
+        <div class="admin-navbar-controls">
+            <a href="admin.html" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">العودة للرئيسية</a>
+        </div>
+    </header>
+
+    <main class="admin-dashboard" style="padding-top: 120px;">
+        <div class="admin-container">
+            <aside class="admin-sidebar">
+                <div class="ceo-profile">
+                    <div class="ceo-avatar">👑</div>
+                    <h4>القائد أحمد</h4>
+                    <p>المدير التنفيذي (CEO)</p>
+                </div>
+                <nav class="admin-nav">
+                    <ul>
+                        <li><a href="admin-store.html" class="active">🛍️ المتجر واللوجستيات</a></li>
+                        <li><a href="admin-sales.html">💰 تقارير المبيعات</a></li>
+                        <li><a href="admin.html">🚪 العودة للعرين</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <section class="admin-content">
+                <h1 class="admin-title">عالم وتجارة المنتجات (Product Lifecycle) <span style="font-size:12px;color:#00ff00;background:#003300;padding:4px 8px;border-radius:10px;vertical-align:middle;margin-right:10px;" id="api-status"></span></h1>
+                
+                <div class="admin-features-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    
+                    <!-- Add Product Deep Simulation -->
+                    <div class="admin-panel mb-4" style="grid-column: span 2;">
+                        <h2 class="panel-title">إضافة منتج للنظام الشامل (Product Origin & Specs)</h2>
+                            <input type="text" id="new-product-name" placeholder="'3E 'DEF*, (مثال: جيرسي 911 الذهبي)" style="padding: 0.8rem; background: var(--bg-color); border: 1px solid var(--glass-border); color: white; border-radius: 4px;">
+                            <input type="text" id="new-product-origin" placeholder="بلد المنشأ (Manufacturing Origin)" style="padding: 0.8rem; background: var(--bg-color); border: 1px solid var(--glass-border); color: white; border-radius: 4px;">
+                            <input type="text" id="new-product-weight" placeholder="وزن الخامة (Weight/GSM)" style="padding: 0.8rem; background: var(--bg-color); border: 1px solid var(--glass-border); color: white; border-radius: 4px;">
+                            <input type="date" id="new-product-expire" placeholder="تاريخ الصلاحية (إن وجد)" style="padding: 0.8rem; background: var(--bg-color); border: 1px solid var(--glass-border); color: white; border-radius: 4px; font-family: inherit;">
+                            <input type="text" id="new-product-location" placeholder="مكان التخزين (مثال: A1-Shelf-3)" style="padding: 0.8rem; background: var(--bg-color); border: 1px solid var(--glass-border); color: white; border-radius: 4px;">
+                            <button class="btn btn-gold" id="btn-add-product" style="width: 100%;">تسجيل المنتج بقاعدة البيانات 📦</button>
+                        </div>
+                    </div>
+
+                    <!-- Limited Drops & Dynamic Pricing -->
+                    <div class="admin-panel mb-4">
+                        <h2 class="panel-title">ندرة السوق (Scarcity & Dynamic Price)</h2>
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display:block; margin-bottom: 0.5rem; color: var(--text-muted);">نظام مكافحة الاحتكار (Anti-Bot Limit)</label>
+                            <div style="display:flex; gap:1rem; align-items:center;">
+                                <input type="number" value="2" min="1" max="10" style="padding: 0.8rem; background: var(--bg-color); border: 1px solid var(--glass-border); color: white; border-radius: 4px; width: 100px;">
+                                <span style="color:#ff4c4c; font-size:0.9rem;">قطعة/مشتري. سيتم حظر أي IP يتجاوز الحد.</span>
+                            </div>
+                        </div>
+                        <hr style="border-color: var(--glass-border); margin: 1.5rem 0;">
+                        <h2 class="panel-title">تسعير الذكاء الاصطناعي (Dynamic Surge)</h2>
+                        <label class="switch" style="display:flex; align-items:center; gap: 1rem; cursor: pointer;">
+                            <input type="checkbox" checked id="dynamic-price-toggle" style="width: 20px; height: 20px;">
+                            <span style="line-height:1.5;">تفعيل المحرك التلقائي<br><small style="color:var(--text-muted);">النظام سيرفع السعر 1% تلقائياً بعد كل 10 عمليات بيع متتالية.</small></span>
+                        </label>
+                    </div>
+
+                    <!-- Supply Chain Hub -->
+                    <div class="admin-panel mb-4">
+                        <h2 class="panel-title">خريطة التوصيل الحية (Supply Chain Galaxy)</h2>
+                        <div style="height: 180px; background: url('https://upload.wikimedia.org/wikipedia/commons/e/ea/Qatar_location_map.svg') center/cover no-repeat; border: 1px solid var(--primary-gold); border-radius: 8px; position:relative; overflow:hidden;">
+                            <div style="position: absolute; inset:0; background:rgba(0,0,0,0.6);"></div>
+                            <div class="radar" style="position:absolute; top:20%; left:50%; width:100px; height:100px; border-color:var(--primary-gold); background:rgba(212,175,55,0.1); transform:translate(-50%,-50%);"></div>
+                            
+                            <!-- Delivery dots -->
+                            <div style="position:absolute; top:40%; left:60%; width:12px; height:12px; background:var(--primary-gold); border-radius:50%; box-shadow: 0 0 15px var(--primary-gold); z-index:2; animation: blink 1.5s infinite;"></div>
+                            <div style="position:absolute; top:55%; left:35%; width:12px; height:12px; background:var(--primary-gold); border-radius:50%; box-shadow: 0 0 15px var(--primary-gold); z-index:2; animation: blink 2s infinite;"></div>
+                        </div>
+                        <p style="margin-top: 1rem; color: #4CAF50; font-size: 0.9rem;">🛰️ تتبع حي (Live GPS) حقيقي لمركبات التوصيل الخاصة بالمنظمة في شوارع قطر.</p>
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 1rem; border-color:#4CAF50; color:#4CAF50;" onclick="alert('تم تفعيل API الواتساب: يتم الآن إرسال رسالة صوتية للمشتري عبر الذكاء الاصطناعي (أهلاً بك، طلبك من الدن طلع في الطريق! - بصوت فهد).')">محاكاة إشعار الواتساب الصوتي (AI Dispatch Voice) 🎙️</button>
+                    </div>
+
+                    <!-- The Den Support -->
+                    <div class="admin-panel mb-4" style="grid-column: span 2;">
+                        <h2 class="panel-title">غرفة الإدارة اللوجستية (Agent Hamad)</h2>
+                        <div style="display:flex; gap: 2rem; flex-wrap: wrap;">
+                            <!-- 3D Bot preview -->
+                            <div style="flex:1; min-width: 250px; background: #111; border: 1px solid var(--primary-gold); border-radius: 8px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 2rem;">
+                                <div style="font-size: 4rem; margin-bottom:1rem; text-shadow: 0 0 20px var(--primary-gold);">🛒</div>
+                                <h3 style="color:var(--primary-gold); margin-bottom:0.5rem;">الوكيل: حمد</h3>
+                                <p style="font-size:0.8rem; color:var(--text-muted); text-align:center;">خبير إدارة المتجر واللوجستيات<br>متصل بشبكة Neural Link</p>
+                            </div>
+                            
+                            <!-- Logs / Terminal -->
+                            <div style="flex:2; min-width: 300px; background: #0a0a0a; border: 1px solid var(--glass-border); border-radius: 8px; display: flex; flex-direction: column;">
+                                <div id="agent-terminal" style="flex: 1; padding: 1rem; overflow-y: auto; height: 250px; display: flex; flex-direction: column; gap: 0.8rem;">
+                                    <div style="align-self: center; background: rgba(255,255,255,0.05); color: #888; padding: 0.3rem 0.8rem; border-radius: 10px; font-size: 0.8rem;">متصل بنظام العرين... بانتظار أحداث المتجر.</div>
+                                </div>
+                                <div style="display: flex; border-top: 1px solid var(--glass-border); padding: 0.5rem; background: #151515;">
+                                    <input type="text" id="agent-input" placeholder="أرسل تعليمات مباشرة لحمد..." autocomplete="off" style="flex: 1; background: transparent; border: none; color: white; outline: none; padding: 0.5rem; font-family: inherit;">
+                                    <button id="agent-send" class="btn btn-gold" style="padding: 0.5rem 1rem; font-size: 0.9rem;">إرسال</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Socket.IO Integration for Real-time Backend Streams -->
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <!-- Socket.IO Integration for Real-time Backend Streams -->
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script>
+        // تم تعطيل التوجيه مؤقتاً لتتمكن من معاينة الصفحة مباشرة دون المرور بصفحة الدخول
+        // if(!sessionStorage.getItem('ceoAccessGranted')) {
+        //     alert('غير مصرح.'); window.location.href = 'index.html';
+        // }
+
+        // واجهة المتجر مرتبطة بشكل حي بالباك إند (Central Server Logic)
+        document.addEventListener("DOMContentLoaded", () => {
+            const apiStatus = document.getElementById('api-status');
+            apiStatus.innerText = `🔴 API Sync: Disconnected (Awaiting Node.js Ignition)`;
+            apiStatus.style.background = '#330000';
+            apiStatus.style.color = '#ff0000';
+
+            try {
+                const socket = io();
+                
+                socket.on('connect', () => {
+                    apiStatus.innerText = `🟢 API Sync: Connected via WebSockets`;
+                    apiStatus.style.background = '#003300';
+                    apiStatus.style.color = '#00ff00';
+                });
+
+                socket.on('store_init', (products) => {
+                    const product = products.find(p => p.name === '911 Gold Jersey');
+                    if (product) updateStoreUI(product);
+                });
+
+                socket.on('store_update', (product) => {
+                    if (product.name === '911 Gold Jersey') updateStoreUI(product);
+                });
+
+                function updateStoreUI(product) {
+                    const antiBotInput = document.querySelector('input[type="number"]');
+                    if (antiBotInput) antiBotInput.value = product.stock;
+                    
+                    const alertsBtn = document.querySelectorAll('.btn-outline');
+                    alertsBtn.forEach(btn => {
+                        if(btn.innerText.includes('محاكاة إشعار')) {
+                            btn.innerText = `محاكاة إشعار الواتساب (Stock: ${product.stock}) 🎙️`;
+                        }
+                    });
+                }
+
+                const saveBtn = document.querySelector('button[onclick^="alert"]');
+                if(saveBtn) {
+                    saveBtn.onclick = (e) => {
+                        e.preventDefault();
+                        socket.emit('simulate_sale');
+                    };
+                    saveBtn.innerText = "محاكاة عملية بيع حية (Live Sale Demo)";
+                }
+
+                // AI Terminal Logic
+                const termInfo = document.getElementById('agent-terminal');
+                const termInput = document.getElementById('agent-input');
+                const termBtn = document.getElementById('agent-send');
+
+                const appendMsg = (sender, msg, color) => {
+                    const div = document.createElement('div');
+                    div.style.background = sender === 'CEO' ? 'rgba(212,175,55,0.1)' : 'var(--bg-color)';
+                    div.style.padding = '0.8rem';
+                    div.style.borderRadius = '8px';
+                    div.style.border = `1px solid ${sender === 'CEO' ? 'rgba(212,175,55,0.3)' : '#333'}`;
+                    div.innerHTML = `<strong style="color:${color}; margin-bottom:0.3rem; display:block;">${sender}</strong><span style="color:#eee; font-size:0.9rem;">${msg}</span>`;
+                    termInfo.appendChild(div);
+                    termInfo.scrollTop = termInfo.scrollHeight;
+                };
+
+                socket.on('ai_chat_message', (payload) => {
+                    if (payload.agent === 'حمد' || payload.agent === 'فهودي') {
+                        appendMsg(payload.agent, payload.msg, payload.color);
+                    }
+                });
+
+                if(termBtn) {
+                    const sendToAgent = () => {
+                        const txt = termInput.value.trim();
+                        if(!txt) return;
+                        appendMsg('CEO', txt, '#FFD700');
+                        socket.emit('ceo_chat_message', "يا حمد: " + txt);
+                        termInput.value = '';
+                    };
+                    termBtn.onclick = sendToAgent;
+                    termInput.onkeypress = (e) => { if(e.key === 'Enter') sendToAgent(); };
+                }
+
+                // Add Product API Call
+                const btnAddProduct = document.getElementById('btn-add-product');
+                if(btnAddProduct) {
+                    btnAddProduct.onclick = async () => {
+                        const name = document.getElementById('new-product-name').value.trim();
+                        if(!name) return alert('يرجى إدخال اسم المنتج أولاً!');
+                        
+                        try {
+                            const res = await fetch('/api/products', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ name, stock: 100, price: 99.99 }) // Default specs
+                            });
+                            if(res.ok) {
+                                alert(`تم بنجاح! أظيف المننتج ${name} لقاعدة البيانات.`);
+                                document.getElementById('new-product-name').value = '';
+                            }
+                        } catch(e) { alert('فشل الاتصال بالمزود المركزي.'); }
+                    }
+                }
+
+            } catch (err) {
+                console.warn('Socket.io error');
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+

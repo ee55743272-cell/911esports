@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>911 E-SPORTS | تقارير المبيعات (Financial Intelligence)</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .bar-chart { display: flex; align-items: flex-end; gap: 10px; height: 200px; padding: 1rem; background: var(--bg-color); border-radius: 8px; border: 1px solid var(--glass-border); }
+        .bar { width: 40px; background: var(--primary-gold); border-radius: 4px 4px 0 0; transition: height 1s; box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); }
+    </style>
+</head>
+<body data-theme="dark">
+    <header class="navbar admin-navbar" style="border-bottom: 1px solid var(--primary-gold); background: var(--glass-bg);">
+        <div class="admin-navbar-logo-section">
+            <a href="admin.html" class="logo-link">
+                <img src="gold-lion-logo.png" alt="911 Logo" style="height: 50px;">
+            </a>
+            <h3 style="color: var(--primary-gold); margin: 0;">تقارير المبيعات | Financial Intelligence Matrix</h3>
+        </div>
+        <div class="admin-navbar-controls">
+            <a href="admin.html" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">العودة للرئيسية</a>
+        </div>
+    </header>
+
+    <main class="admin-dashboard" style="padding-top: 120px;">
+        <div class="admin-container">
+            <section class="admin-content" style="width: 100%;">
+                <h1 class="admin-title">التحليل المالي الذكي (Financial Matrix) <span style="font-size:12px;color:#00ff00;background:#003300;padding:4px 8px;border-radius:10px;vertical-align:middle;margin-right:10px;" id="api-status"></span></h1>
+                
+                <div class="admin-features-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    
+                    <!-- Predictive Analytics & Oracle -->
+                    <div class="admin-panel mb-4">
+                        <h2 class="panel-title">عراف البيانات 3D (The Oracle)</h2>
+                        <div style="background: var(--bg-color); padding: 1rem; border-radius: 8px; border: 1px solid var(--primary-gold); margin-bottom: 1rem; position: relative;">
+                            <div style="position: absolute; top: 10px; right: 10px; font-size: 1.5rem;">🔮</div>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem; width: 90%;">تحليل التريند الحالي (الذكاء الاصطناعي):</p>
+                            <p style="color: var(--text-light); font-size: 1rem; line-height: 1.5;">بناءً على لقطة <span style="color:#1DA1F2;">@Cpt_Farris</span> الكابتن الأساسي الأخيرة (1.2M مشاهدة)، تتوقع خوارزمية الأوراكل زيادة في مبيعات جيرسي 911 بنسبة <span style="color:#4CAF50; font-weight:bold;">+20%</span> خلال الـ 48 ساعة القادمة.</p>
+                        </div>
+                        
+                        <!-- 3D Interactive Chart Simulation -->
+                        <div class="bar-chart" id="financial-3d-chart" style="perspective: 500px; transform-style: preserve-3d; cursor: pointer; position: relative;">
+                            <div class="bar" style="height: 30%; transform: rotateX(10deg);" title="الأسبوع 1"></div>
+                            <div class="bar" style="height: 45%; transform: rotateX(10deg);" title="الأسبوع 2"></div>
+                            <div class="bar" style="height: 60%; transform: rotateX(10deg);" title="الأسبوع 3"></div>
+                            <div class="bar" style="height: 90%; background: #4CAF50; box-shadow: 0 0 15px #4CAF50; transform: rotateX(10deg) translateZ(20px);" title="التوقع الأسبوع 4"></div>
+                        </div>
+                        <p style="text-align:center; font-size:0.8rem; color:var(--text-muted); margin-top:0.5rem;">تحريك الماوس لتحريك الرسم البياني 3D</p>
+                    </div>
+
+                    <!-- The Auditor -->
+                    <div class="admin-panel mb-4">
+                        <h2 class="panel-title">جهاز التدقيق الآلي (The Auditor)</h2>
+                        
+                        <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                            <input type="number" id="auditor-price" placeholder="سعر البيع ($)" value="100" style="flex:1; padding: 0.8rem; background: var(--bg-color); border: 1px solid var(--glass-border); color: white; border-radius: 4px;">
+                            <input type="number" id="auditor-cost" placeholder="سعر التكلفة ($)" value="40" style="flex:1; padding: 0.8rem; background: var(--bg-color); border: 1px solid var(--glass-border); color: white; border-radius: 4px;">
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                            <div style="flex:1; min-width:30%;">
+                                <label style="display:block; color:var(--text-muted); font-size:0.8rem; margin-bottom:0.3rem;">عمولة البنك (%)</label>
+                                <input type="number" id="auditor-bank-pct" value="0" step="0.1" style="width:100%; padding: 0.8rem; background: var(--bg-color); border: 1px solid var(--glass-border); color: white; border-radius: 4px;">
+                            </div>
+                            <div style="flex:1; min-width:30%;">
+                                <label style="display:block; color:var(--text-muted); font-size:0.8rem; margin-bottom:0.3rem;">ضريبة المبيعات (%)</label>
+                                <input type="number" id="auditor-tax-pct" value="0" step="0.1" style="width:100%; padding: 0.8rem; background: var(--bg-color); border: 1px solid var(--glass-border); color: white; border-radius: 4px;">
+                            </div>
+                            <div style="flex:1; min-width:30%;">
+                                <label style="display:block; color:var(--text-muted); font-size:0.8rem; margin-bottom:0.3rem;">التكلفة اللوجستية ($)</label>
+                                <input type="number" id="auditor-ship" value="0" style="width:100%; padding: 0.8rem; background: var(--bg-color); border: 1px solid var(--glass-border); color: white; border-radius: 4px;">
+                            </div>
+                        </div>
+
+                        <button class="btn btn-outline" style="width: 100%; margin-bottom: 1.5rem; border-color:#4CAF50; color:#4CAF50;" onclick="calculateNetProfit()">حساب الصافي بضغطة زر (1-Click Auditor) 🧮</button>
+
+                        <ul style="list-style: none; padding: 0; font-size: 1.1rem; line-height: 2;">
+                            <li style="display:flex; justify-content:space-between;"><span>سعر البيع الإجمالي:</span> <span style="color: var(--text-light);" id="audit-total">$100.00</span></li>
+                            <li style="display:flex; justify-content:space-between; color: var(--text-muted);"><span>- التكلفة الأساسية:</span> <span id="audit-cost">$40.00</span></li>
+                            <li style="display:flex; justify-content:space-between; color: var(--text-muted);"><span>- عمولة الدفع المقتطعة:</span> <span id="audit-bank">$0.00</span></li>
+                            <li style="display:flex; justify-content:space-between; color: var(--text-muted);"><span>- الضريبة المقتطعة:</span> <span id="audit-tax">$0.00</span></li>
+                            <li style="display:flex; justify-content:space-between; color: var(--text-muted);"><span>- التكلفة اللوجستية:</span> <span id="audit-ship-val">$0.00</span></li>
+                            <hr style="border-color: var(--glass-border); margin: 0.5rem 0;">
+                            <li style="display:flex; justify-content:space-between; font-weight:bold; font-size: 1.3rem;"><span>صافي الربح الحقيقي للعرين:</span> <span style="color: #4CAF50;" id="audit-net">$60.00</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Agent Sultan Terminal -->
+                    <div class="admin-panel mb-4" style="grid-column: span 2;">
+                        <h2 class="panel-title">غرفة المراقبة المالية (Agent Sultan)</h2>
+                        <div style="display:flex; gap: 2rem; flex-wrap: wrap;">
+                            <div style="flex:1; min-width: 250px; background: #111; border: 1px solid var(--primary-gold); border-radius: 8px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 2rem;">
+                                <div style="font-size: 4rem; margin-bottom:1rem; text-shadow: 0 0 20px var(--primary-gold);">📈</div>
+                                <h3 style="color:var(--primary-gold); margin-bottom:0.5rem;">الوكيل: سلطان</h3>
+                                <p style="font-size:0.8rem; color:var(--text-muted); text-align:center;">خبير التحليل المالي والمبيعات<br>متصل بشبكة Neural Link</p>
+                            </div>
+                            
+                            <div style="flex:2; min-width: 300px; background: #0a0a0a; border: 1px solid var(--glass-border); border-radius: 8px; display: flex; flex-direction: column;">
+                                <div id="agent-terminal" style="flex: 1; padding: 1rem; overflow-y: auto; height: 250px; display: flex; flex-direction: column; gap: 0.8rem;">
+                                    <div style="align-self: center; background: rgba(255,255,255,0.05); color: #888; padding: 0.3rem 0.8rem; border-radius: 10px; font-size: 0.8rem;">متصل بنظام العرين... جاهز ل'3*91'6 أي تقارير مالية.</div>
+                                </div>
+                                <div style="display: flex; border-top: 1px solid var(--glass-border); padding: 0.5rem; background: #151515;">
+                                    <input type="text" id="agent-input" placeholder="أرسل استفسار مالي لسلطان..." autocomplete="off" style="flex: 1; background: transparent; border: none; color: white; outline: none; padding: 0.5rem; font-family: inherit;">
+                                    <button id="agent-send" class="btn btn-gold" style="padding: 0.5rem 1rem; font-size: 0.9rem;">إرسال</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // Auditor Calculation Logic (Powered by FinanceMatrix Backend)
+        function calculateNetProfit() {
+            const price = parseFloat(document.getElementById('auditor-price').value) || 0;
+            const cost = parseFloat(document.getElementById('auditor-cost').value) || 0;
+            const bankPct = parseFloat(document.getElementById('auditor-bank-pct').value) || 0;
+            const taxPct = parseFloat(document.getElementById('auditor-tax-pct').value) || 0;
+            const shipping = parseFloat(document.getElementById('auditor-ship').value) || 0;
+            
+            const bankFee = price * (bankPct / 100);
+            const tax = price * (taxPct / 100);
+            
+            // حساب الصافي باستخدام أوامر الـ API الخاصة بالاوديتور
+            const net = FinanceMatrix.theAuditor.calculateNetProfit(price, cost, shipping, tax, bankFee);
+            
+            document.getElementById('audit-total').innerText = '$' + price.toFixed(2);
+            document.getElementById('audit-cost').innerText = '$' + cost.toFixed(2);
+            document.getElementById('audit-bank').innerText = '$' + bankFee.toFixed(2);
+            document.getElementById('audit-tax').innerText = '$' + tax.toFixed(2);
+            document.getElementById('audit-ship-val').innerText = '$' + shipping.toFixed(2);
+            
+            const netEl = document.getElementById('audit-net');
+            netEl.innerText = '$' + net.toFixed(2);
+            if (net > 0) {
+                netEl.style.color = '#4CAF50';
+            } else {
+                netEl.style.color = '#ff4c4c';
+            }
+        }
+
+        // 3D Chart Mouse Move interaction
+        const chartWrapper = document.getElementById('financial-3d-chart');
+        chartWrapper.addEventListener('mousemove', (e) => {
+            const rect = chartWrapper.getBoundingClientRect();
+            const x = e.clientX - rect.left; // x position within the element.
+            const y = e.clientY - rect.top;  // y position within the element.
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            // Calculate rotation based on cursor position relative to center
+            const rotateX = ((y - centerY) / centerY) * -20; // -20 to 20 deg
+            const rotateY = ((x - centerX) / centerX) * 20;
+            
+            chartWrapper.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+        
+        chartWrapper.addEventListener('mouseleave', () => {
+            chartWrapper.style.transform = `rotateX(0deg) rotateY(0deg)`;
+            chartWrapper.style.transition = `transform 0.5s ease`;
+        });
+        
+        chartWrapper.addEventListener('mouseenter', () => {
+            chartWrapper.style.transition = `none`;
+        });
+
+    </script>
+    <!-- Socket.IO Integration for Real-time Backend Streams -->
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const apiStatus = document.getElementById('api-status');
+            apiStatus.innerText = `🔴 API Sync: Disconnected`;
+
+            try {
+                const socket = io();
+                socket.on('connect', () => {
+                    apiStatus.innerText = `🟢 API Sync: Connected via WebSockets`;
+                });
+
+                socket.on('store_update', (product) => {
+                    // Update the revenue dynamically <500ms
+                    const revStr = "$" + (product.price * (150 - product.stock)).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+                    const statNumber = document.querySelector('.stat-number');
+                    if(statNumber) statNumber.innerText = revStr;
+                });
+                
+                // AI Terminal Logic
+                const termInfo = document.getElementById('agent-terminal');
+                const termInput = document.getElementById('agent-input');
+                const termBtn = document.getElementById('agent-send');
+
+                const appendMsg = (sender, msg, color) => {
+                    const div = document.createElement('div');
+                    div.style.background = sender === 'CEO' ? 'rgba(212,175,55,0.1)' : 'var(--bg-color)';
+                    div.style.padding = '0.8rem';
+                    div.style.borderRadius = '8px';
+                    div.style.border = `1px solid ${sender === 'CEO' ? 'rgba(212,175,55,0.3)' : '#333'}`;
+                    div.innerHTML = `<strong style="color:${color}; margin-bottom:0.3rem; display:block;">${sender}</strong><span style="color:#eee; font-size:0.9rem;">${msg}</span>`;
+                    termInfo.appendChild(div);
+                    termInfo.scrollTop = termInfo.scrollHeight;
+                };
+
+                socket.on('ai_chat_message', (payload) => {
+                    if (payload.agent === 'سلطان' || payload.agent === 'فهودي') {
+                        appendMsg(payload.agent, payload.msg, payload.color);
+                    }
+                });
+
+                if(termBtn) {
+                    const sendToAgent = () => {
+                        const txt = termInput.value.trim();
+                        if(!txt) return;
+                        appendMsg('CEO', txt, '#FFD700');
+                        socket.emit('ceo_chat_message', "يا سلطان: " + txt);
+                        termInput.value = '';
+                    };
+                    termBtn.onclick = sendToAgent;
+                    termInput.onkeypress = (e) => { if(e.key === 'Enter') sendToAgent(); };
+                }
+                
+            } catch(e) {}
+        });
+
+        function calculateNetProfit() {
+            const termInfo = document.getElementById('agent-terminal');
+            if(termInfo) {
+                document.getElementById('agent-input').value = "سلطان، عطني الحسبة الصافية الآن للأوديتور.";
+                document.getElementById('agent-send').click();
+            } else {
+                alert("طلب مقاييس الأرباح من السيرفر جاري المعالجة (Predictive Analytics Engine)...");
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+

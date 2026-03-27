@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>911 العرين - بوابة النخبة</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .portal-container { max-width: 1000px; margin: 100px auto; padding: 30px; background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        .member-card { background: var(--card-bg); padding: 20px; margin: 15px 0; border-right: 4px solid var(--primary-gold); border-radius: 8px; display: flex; justify-content: space-between; align-items: center; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); opacity: 0; transform: translateY(20px); border: 1px solid transparent; }
+        .member-card.loaded { opacity: 1; transform: translateY(0); }
+        .member-card:hover { transform: translateY(-5px) scale(1.02); border-color: var(--primary-gold); box-shadow: 0 10px 20px rgba(212, 175, 55, 0.15); z-index: 2; }
+        select { background: rgba(10,10,10,0.8); color: var(--text-light); padding: 12px; border: 1px solid var(--glass-border); border-radius: 6px; font-family: 'Amiri'; font-size: 1.1rem; outline: none; transition: border-color 0.3s; }
+        select:focus { border-color: var(--primary-gold); }
+        .loader { text-align: center; color: var(--primary-gold); display: none; margin: 30px 0; font-weight: bold; font-size: 1.2rem; }
+        .spinner { display: inline-block; width: 30px; height: 30px; border: 3px solid rgba(212, 175, 55, 0.3); border-radius: 50%; border-top-color: var(--primary-gold); animation: spin 1s ease-in-out infinite; vertical-align: middle; margin-left: 10px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        /* Layout overrides */
+        .portal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); padding-bottom: 2rem; margin-bottom: 2rem; }
+    </style>
+</head>
+<body data-theme="dark">
+    <!-- UNDER DEVELOPMENT OVERLAY -->
+    <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 10000; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--primary-gold); text-align: center; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
+        <h1 style="font-size: 3rem; margin-bottom: 20px;">🚧 بوابة النخبة تحت التطوير 🚧</h1>
+        <p style="font-size: 1.2rem; color: #fff; max-width: 600px; line-height: 1.6;">نعتذر لك، هذه الصفحة الحصرية قيد التحديث الشامل للارتقاء بتجربة الأعضاء وإضافة ميزات استثنائية جديدة. يرجى العودة لاحقاً.</p>
+        <a href="index.html" class="btn btn-gold" style="margin-top: 30px; font-size: 1.1rem; padding: 10px 30px;">العودة للرئيسية</a>
+    </div>
+    
+    <header class="navbar" style="border-bottom: 1px solid var(--primary-gold); background: var(--glass-bg);">
+        <div class="logo-container" style="display: flex; align-items: center;">
+            <a href="index.html" class="logo-link" style="margin-right: 1rem;">
+                <img src="gold-lion-logo.png" alt="911 Logo" style="height: 50px;">
+            </a>
+            <h1 class="brand-text" style="color: var(--primary-gold); margin: 0; font-size: 1.5rem;">The Elite Portal <span style="font-size: 0.8rem; background: #8b0000; color: white; padding: 3px 8px; border-radius: 4px; margin-right: 10px;">BETA</span></h1>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="btn btn-outline" style="padding: 0.5rem 1rem;">العودة للرئيسية</a>
+        </div>
+    </header>
+
+    <div class="portal-container">
+        <div class="portal-header">
+            <div>
+                <h2 style="color:var(--primary-gold);">بوابة النخبة (الوصول المميز)</h2>
+                <p style="color: var(--text-muted); margin-top: 5px;">مرحبا بك في بوابة النخبة الخاصة بأعضاء 911</p>
+            </div>
+            <div style="text-align: left;">
+                <label style="display: block; margin-bottom: 5px; color: var(--text-muted); font-size: 0.9rem;">اختر الدور (RBAC): </label>
+                <select id="roleSelector" onchange="loadMembers()">
+                    <option value="Admin">المدير (Admin)</option>
+                    <option value="Member">العضو (Member)</option>
+                    <option value="Guest">الضيف (Guest)</option>
+                </select>
+            </div>
+        </div>
+        
+        <div id="membersList"></div>
+        <div id="loader" class="loader"><div class="spinner"></div> جاري تحميل الأعضاء...</div>
+    </div>
+
+    <script>
+        let page = 1;
+        let isLoading = false;
+
+        async function fetchMembers(reset = false) {
+            if (isLoading) return;
+            isLoading = true;
+            document.getElementById('loader').style.display = 'block';
+            
+            const role = document.getElementById('roleSelector').value;
+            const res = await fetch(`/api/elite/members?page=${page}`, {
+                headers: { 'x-role': role }
+            });
+            const data = await res.json();
+            
+            const list = document.getElementById('membersList');
+            if(reset) list.innerHTML = '';
+
+            data.members.forEach((m, index) => {
+                const div = document.createElement('div');
+                div.className = 'member-card';
+                // For Admin, show manage buttons, for Member show info, for Guest hide sensitive data
+                let actionHTML = '';
+                if(data.accessLevel === 'Admin') actionHTML = `<button style="background:red; color:white; border:none; padding:5px 10px; cursor:pointer;" onclick="alert('حذف العضو ${m.username}')">Delete</button>`;
+                
+                div.innerHTML = `<div><h3>${m.username}</h3><p style="color:#aaa;">الرتبة: ${m.role}</p></div>${actionHTML}`;
+                list.appendChild(div);
+
+                // Lazy load animation trigger
+                setTimeout(() => div.classList.add('loaded'), index * 100);
+            });
+
+            document.getElementById('loader').style.display = 'none';
+            isLoading = false;
+        }
+
+        function loadMembers() {
+            page = 1;
+            fetchMembers(true);
+        }
+
+        // Lazy Loading on scroll
+        window.addEventListener('scroll', () => {
+            if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 100) {
+                page++;
+                fetchMembers(false);
+            }
+        });
+
+        // Init
+        loadMembers();
+    </script>
+</body>
+</html>
+
+
+

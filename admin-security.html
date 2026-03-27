@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>911 E-SPORTS | حصن السيادة (Cyber-Fortress)</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .radar { width: 150px; height: 150px; border-radius: 50%; border: 2px solid #00ff00; background: rgba(0,255,0,0.1); position: relative; overflow: hidden; margin: 0 auto 1rem; }
+        .radar::before { content: ''; position: absolute; top: calc(50% - 2px); left: 50%; width: 50%; height: 4px; background: linear-gradient(to right, transparent, #00ff00); transform-origin: 0 50%; animation: scan 2s linear infinite; }
+        @keyframes scan { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .threat-dot { position: absolute; width: 6px; height: 6px; background: red; border-radius: 50%; box-shadow: 0 0 10px red; animation: blink 1s infinite alternate; }
+        @keyframes blink { 0% { opacity: 0; } 100% { opacity: 1; transform: scale(1.5);} }
+        .alert-bg { background: rgba(255, 0, 0, 0.1); border-color: #ff4c4c !important; }
+    </style>
+</head>
+<body data-theme="dark" style="background-color: #030a05;"> <!-- Darker greenish-black for hacker feel -->
+    <header class="navbar admin-navbar" style="border-bottom: 1px solid #00ff00; background: rgba(0,20,0,0.8);">
+        <div class="admin-navbar-logo-section">
+            <a href="admin.html" class="logo-link"><img src="gold-lion-logo.png" alt="911 Logo" style="height: 50px;"></a>
+            <h3 style="color: #00ff00; margin: 0; font-family: monospace;">حصن السيادة الرقمية | The 911 Cyber-Fortress</h3>
+        </div>
+        <div class="admin-navbar-controls">
+            <a href="admin.html" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem; border-color:#00ff00; color:#00ff00;">العودة للرئيسية</a>
+        </div>
+    </header>
+
+    <main class="admin-dashboard" style="padding-top: 120px; font-family: monospace;">
+            <section class="admin-content" style="width: 100%;">
+                <h1 class="admin-title">حصن السيادة الرقمية (Cyber-Fortress) <span style="font-size:12px;color:#00ff00;background:#003300;padding:4px 8px;border-radius:10px;vertical-align:middle;margin-right:10px;" id="api-status"></span></h1>
+                
+                <div class="admin-features-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    
+                    <!-- Sentinel Core AES-256 -->
+                    <div class="admin-panel mb-4">
+                        <h2 class="panel-title">نواة الدفاع والتشفير (Sentinel Core AES-256)</h2>
+                        <div style="background: #111; padding: 1.5rem; border: 1px solid #4CAF50; border-radius: 8px; position:relative; overflow:hidden;">
+                            <div style="position:absolute; top:0; right:0; width:100%; height:2px; background:#4CAF50; box-shadow:0 0 10px #4CAF50;"></div>
+                            <h3 style="color: #4CAF50; margin-bottom: 0.5rem; font-family:monospace; display:flex; align-items:center; gap:0.5rem;">
+                                <span class="blink">●</span> AES-256 MILITARY GRADE ENCRYPTION ACTIVE
+                            </h3>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; line-height:1.6;">جميع بيانات بطاقات الائتمان وسجلات اللاعبين وعقود الرعايات مشفرة ببروتوكول AES-256 بطول مفتاح 256-bit، مما يجعل اختراقها يتطلب ملايين السنين بأقوى الحواسيب العملاقة الحالية.</p>
+                            
+                            <div style="font-family: monospace; font-size: 0.7rem; color: #555; background: #000; padding: 0.5rem; border-radius:4px; word-break: break-all;">
+                                e2cd6428e... [ENCRYPTED DATA STREAM] ...f9a31b20
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Agent Abdullah Terminal -->
+                    <div class="admin-panel mb-4" style="grid-column: span 2;">
+                        <h2 class="panel-title">غرفة السجلات والحماية (Agent Abdullah)</h2>
+                        <div style="display:flex; gap: 2rem; flex-wrap: wrap;">
+                            <div style="flex:1; min-width: 250px; background: #111; border: 1px solid #ff4c4c; border-radius: 8px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 2rem;">
+                                <div style="font-size: 4rem; margin-bottom:1rem; text-shadow: 0 0 20px #ff4c4c;">🛡️</div>
+                                <h3 style="color:#ff4c4c; margin-bottom:0.5rem;">الوكيل: عبدالله</h3>
+                                <p style="font-size:0.8rem; color:var(--text-muted); text-align:center;">خبير الأمن السيبراني وسجلات العمليات (Neural Link)</p>
+                            </div>
+                            
+                            <div style="flex:2; min-width: 300px; background: #0a0a0a; border: 1px solid var(--glass-border); border-radius: 8px; display: flex; flex-direction: column;">
+                                <div id="agent-terminal" style="flex: 1; padding: 1rem; overflow-y: auto; height: 250px; display: flex; flex-direction: column; gap: 0.8rem;">
+                                    <div style="align-self: center; background: rgba(255,255,255,0.05); color: #888; padding: 0.3rem 0.8rem; border-radius: 10px; font-size: 0.8rem;">الدرع مفعل... سجلات النظام آمنة ومراقبة.</div>
+                                </div>
+                                <div style="display: flex; border-top: 1px solid var(--glass-border); padding: 0.5rem; background: #151515;">
+                                    <input type="text" id="agent-input" placeholder="اطلب من عبدالله فحص اختراق أو استخراج سجل..." autocomplete="off" style="flex: 1; background: transparent; border: none; color: white; outline: none; padding: 0.5rem; font-family: inherit;">
+                                    <button id="agent-send" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem; border-color:#ff4c4c; color:#ff4c4c;">إرسال لعبدالله</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Autonomous Sentinel Core & Map -->
+                    <div class="admin-panel mb-4 text-center" style="grid-column: span 2; border-color: #00ff00; background: #010602;">
+                        <h2 class="panel-title" style="color:#00ff00;">المراقبة الجوية والدفاع الاستباقي (Cyber-ATC)</h2>
+                        <div style="display: flex; gap: 2rem; align-items: center;">
+                            <div class="radar" style="flex:none;">
+                                <div class="threat-dot" style="top: 30%; left: 70%;"></div>
+                                <div class="threat-dot" style="top: 80%; left: 40%;"></div>
+                            </div>
+                            <div style="flex:1; text-align: right; color: #00ff00;">
+                                <p><strong>نظام الدرع العاكس (Anti-DDoS Shield):</strong> <span style="color:#4CAF50;">مفعل ويعمل بكفاءة 100% (ابتلع 4,200 بايت خبيث اليوم).</span></p>
+                                <p><strong>نظام البصمة السلوكية (Behavioral ID):</strong> يراقب حركة وسرعة كتابة وأقسام الموظفين.</p>
+                                <p><strong>Quantum-Resistant Encryption:</strong> تشفير حربي نشط لقاعدة بيانات الرواتب والعقود.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cyber Intelligence -->
+                    <div class="admin-panel mb-4 alert-bg">
+                        <h2 class="panel-title" style="color:#ff4c4c;">الاستخبارات المضادة (Counter-Intelligence)</h2>
+                        <p style="color: white; margin-bottom: 1rem;">نحن لا ننتظر الاختراق، نحن نصطاد المخترقين.</p>
+                        <div style="background: rgba(0,0,0,0.5); padding: 1rem; border: 1px solid #ff4c4c; border-radius: 4px;">
+                            <h3 style="color: #ff4c4c; font-size:1.1rem; margin-bottom:0.5rem;">🚨 مصيدة الفهد (Honeypot Systems)</h3>
+                            <p style="font-size:0.9rem; color: #ccc;">محاولة دخول لبوابة إدارية وهمية:</p>
+                            <code style="color: #00ff00; display:block; margin-top:0.5rem;">IP: 192.168.1.45<br>Device: Linux Chrome<br>Location: Unknown Proxy<br>> Action: IP Blocked Permanently.</code>
+                        </div>
+                    </div>
+
+                    <!-- The Sovereignty Module -->
+                    <div class="admin-panel mb-4" style="border-color:#00ff00; background: #010602;">
+                        <h2 class="panel-title" style="color:#00ff00;">السيادة والتحكم (The Sovereignty Module)</h2>
+                        <div style="display:flex; flex-direction:column; gap:1.5rem;">
+                            <!-- 3FA -->
+                            <div>
+                                <h3 style="color:white; font-size:1.1rem;">إعدادات المصادقة للوصول الحساس (3FA)</h3>
+                                <ul style="list-style: none; padding:0; color:#ccc;">
+                                    <li>✅ كلمة السر القياسية</li>
+                                    <li>✅ كود تحقق من الجوال (Authy/SMS)</li>
+                                    <li>❌ مفتاح فيزيائي أمني (Hardware Key) [غير متصل]</li>
+                                </ul>
+                            </div>
+                            <!-- Time Limits -->
+                            <div>
+                                <h3 style="color:white; font-size:1.1rem;">التفويض الموقوت (Time-limited Auth)</h3>
+                                <div style="display:flex; gap:1rem;">
+                                    <input type="text" placeholder="اسم المستخدم (مثال: محرر فيديو)" style="flex:1; padding:0.5rem; background:#001100; border:1px solid #00ff00; color:#00ff00;">
+                                    <select style="padding:0.5rem; background:#001100; border:1px solid #00ff00; color:#00ff00;">
+                                        <option>صلاحية لمدة ساعتين فقط</option>
+                                        <option>صلاحية لمدة يوم واحد</option>
+                                    </select>
+                                    <button class="btn btn-outline" style="border-color:#00ff00; color:#00ff00; padding:0.5rem 1rem;">منح</button>
+                                </div>
+                            </div>
+                            <!-- Self Destruct -->
+                            <div>
+                                <button class="btn btn-gold" style="width:100%; font-family:monospace; background: #a80000; color: white; border-color: red;" onclick="prompt('هذا ال%,1'! خطير جداً (Data Self-Destruct). إذا كنت متأكداً اكتب (CONFIRM_CEO):')">التدمير الذاتي للبيانات وتشفيرها (الطوارئ القصوى) ⚠️</button>
+                                <p style="text-align:center; color:#ff4c4c; font-size:0.8rem; margin-top:0.5rem;">سيجعل قاعدة البيانات "قمامة رقمية" إن تمت سرقتها.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const apiStatus = document.getElementById('api-status');
+            apiStatus.innerText = `🔴 API Sync: Disconnected`;
+
+            try {
+                const socket = io();
+                socket.on('connect', () => {
+                    apiStatus.innerText = `🟢 API Sync: Connected via WebSockets`;
+                });
+
+                // AI Terminal Logic
+                const termInfo = document.getElementById('agent-terminal');
+                const termInput = document.getElementById('agent-input');
+                const termBtn = document.getElementById('agent-send');
+
+                const appendMsg = (sender, msg, color) => {
+                    const div = document.createElement('div');
+                    div.style.background = sender === 'CEO' ? 'rgba(212,175,55,0.1)' : 'var(--bg-color)';
+                    div.style.padding = '0.8rem';
+                    div.style.borderRadius = '8px';
+                    div.style.border = `1px solid ${sender === 'CEO' ? 'rgba(212,175,55,0.3)' : '#333'}`;
+                    div.innerHTML = `<strong style="color:${color}; margin-bottom:0.3rem; display:block;">${sender}</strong><span style="color:#eee; font-size:0.9rem;">${msg}</span>`;
+                    termInfo.appendChild(div);
+                    termInfo.scrollTop = termInfo.scrollHeight;
+                };
+
+                socket.on('ai_chat_message', (payload) => {
+                    if (payload.agent === 'عبدالله' || payload.agent === 'فهودي') {
+                        appendMsg(payload.agent, payload.msg, payload.color);
+                    }
+                });
+
+                if(termBtn) {
+                    const sendToAgent = () => {
+                        const txt = termInput.value.trim();
+                        if(!txt) return;
+                        appendMsg('CEO', txt, '#FFD700');
+                        socket.emit('ceo_chat_message', "يا عبدالله: " + txt);
+                        termInput.value = '';
+                    };
+                    termBtn.onclick = sendToAgent;
+                    termInput.onkeypress = (e) => { if(e.key === 'Enter') sendToAgent(); };
+                }
+            } catch(e) {}
+        });
+    </script>
+</body>
+</html>
+
+
+

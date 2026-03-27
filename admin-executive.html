@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>911 E-SPORTS | المكتب التنفيذي</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+    <header class="navbar admin-navbar" style="border-bottom: 1px solid var(--primary-gold); background: var(--glass-bg);">
+        <div class="admin-navbar-logo-section">
+            <a href="admin.html" class="logo-link">
+                <img src="gold-lion-logo.png" alt="911 Logo" style="height: 50px;">
+            </a>
+            <h3 style="color: var(--primary-gold); margin: 0;">المكتب التنفيذي | Executive Office</h3>
+        </div>
+        <div class="admin-navbar-controls">
+            <a href="admin.html" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">العودة للوحة القيادة</a>
+        </div>
+    </header>
+
+    <main class="admin-dashboard" style="padding-top: 120px;">
+        <div class="admin-container">
+            <aside class="admin-sidebar">
+                <div class="ceo-profile">
+                    <div class="ceo-avatar">👑</div>
+                    <h4>أحمد هشام</h4>
+                    <p>المدير التنفيذي (CEO)</p>
+                </div>
+                <nav class="admin-nav">
+                    <ul>
+                        <li><a href="admin-executive.html" class="active">🏛️ المكتب التنفيذي</a></li>
+                        <li><a href="admin.html">🏠 لوحة القيادة</a></li>
+                        <li><a href="admin-staff.html">👥 طاقم العمل</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <section class="admin-content">
+                <h1 class="admin-title">المكتب التنفيذي</h1>
+
+                <div class="admin-features-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <!-- Elite Members -->
+                    <div class="admin-panel">
+                        <h2 class="panel-title">أعضاء النخبة</h2>
+                        <p style="color: var(--text-muted);">أضف أو احذف أعضاء النخبة وقم بتعيين صلاحياتهم.</p>
+                        <form id="elite-member-form" style="display: grid; gap: 0.8rem;">
+                            <input type="text" id="elite-username" placeholder="اسم المستخدم" required style="padding: 0.8rem; background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 4px; color: var(--text-light);">
+                            <select id="elite-role" style="padding: 0.8rem; background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 4px; color: var(--text-light);">
+                                <option value="Elite">نخبة</option>
+                                <option value="Executive">تنفيذي</option>
+                                <option value="Admin">اداري</option>
+                            </select>
+                            <button type="submit" class="btn btn-gold">إضافة عضو نخبة</button>
+                        </form>
+                        <div id="elite-members" style="margin-top: 1rem; max-height: 320px; overflow-y: auto; border: 1px solid var(--glass-border); border-radius: 8px; padding: 1rem; background: rgba(0,0,0,0.35);"></div>
+                    </div>
+
+                    <!-- Requests Dashboard -->
+                    <div class="admin-panel">
+                        <h2 class="panel-title">طلبات النخبة والتواصل</h2>
+                        <p style="color: var(--text-muted);">إدارة الطلبات الداخلية ومراجعة تواصل أحمد المباشر.</p>
+                        <div style="display: flex; gap: 0.5rem; margin-bottom: 0.8rem;">
+                            <button id="refresh-requests" class="btn btn-outline" style="flex:1;">تحديث الطلبات</button>
+                            <button id="emergency-sweep" class="btn" style="flex:1; background: #b71c1c;">مسح طارئ</button>
+                        </div>
+                        <div id="requests-list" style="max-height: 320px; overflow-y: auto; border: 1px solid var(--glass-border); border-radius: 8px; padding: 1rem; background: rgba(0,0,0,0.35);"></div>
+                    </div>
+
+                    <!-- Ahmad Chat Panel -->
+                    <div class="admin-panel" style="grid-column: span 2;">
+                        <h2 class="panel-title">مراسلة أحمد</h2>
+                        <p style="color: var(--text-muted); margin-bottom: 0.5rem;">أرسل رسالة مباشرة إلى أحمد وسيقوم بتحليلها وإرسال النتيجة لك هنا.</p>
+                        <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <input type="text" id="ahmad-message" placeholder="أرسل رسالة إلى أحمد..." style="flex:1; padding: 0.8rem; background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 4px; color: var(--text-light);">
+                            <button id="send-ahmad" class="btn btn-gold">إرسال</button>
+                        </div>
+                        <div id="ahmad-log" style="max-height: 240px; overflow-y: auto; border: 1px solid var(--glass-border); border-radius: 8px; padding: 1rem; background: rgba(0,0,0,0.35);"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script>
+        const socket = io();
+
+        function addLogLine(container, msg, type = 'info') {
+            const el = document.createElement('div');
+            el.style.padding = '0.6rem 0.8rem';
+            el.style.borderBottom = '1px solid rgba(255,255,255,0.08)';
+            el.style.color = type === 'error' ? '#ff5a5a' : '#fff';
+            el.style.fontSize = '0.9rem';
+            el.innerText = msg;
+            container.prepend(el);
+        }
+
+        socket.on('connect', () => {
+            console.log('Connected to backend');
+        });
+
+        socket.on('ceo_notification', (data) => {
+            const container = document.getElementById('ahmad-log');
+            const msg = data.message || JSON.stringify(data);
+            addLogLine(container, `📩 ${msg}`);
+        });
+
+        socket.on('direct_access_granted', (data) => {
+            const container = document.getElementById('ahmad-log');
+            addLogLine(container, `✅ تم منح الوصول المباشر إلى ${data.agent}`);
+        });
+
+        socket.on('emergency_sweep_result', (report) => {
+            const container = document.getElementById('ahmad-log');
+            addLogLine(container, `🚨 تقرير المسح الطارئ: ${report.pendingRequests.length} طلبات معلقة. Agents: ${report.activeAgents.join(', ')}`);
+        });
+
+        // Elite members
+        async function loadEliteMembers() {
+            const res = await fetch('/api/elite/members');
+            const data = await res.json();
+            const container = document.getElementById('elite-members');
+            container.innerHTML = '';
+            data.members.forEach(m => {
+                const el = document.createElement('div');
+                el.style.display = 'flex';
+                el.style.justifyContent = 'space-between';
+                el.style.padding = '0.5rem 0';
+                el.style.borderBottom = '1px solid rgba(255,255,255,0.1)';
+                el.innerHTML = `<span>${m.username} - <strong>${m.role}</strong></span><span style="opacity:0.7;">${data.accessLevel}</span>`;
+                container.appendChild(el);
+            });
+        }
+
+        document.getElementById('elite-member-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('elite-username').value.trim();
+            const role = document.getElementById('elite-role').value;
+            if (!username) return alert('الرجاء إدخال اسم المستخدم.');
+
+            try {
+                await fetch('/api/elite/members', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, role })
+                });
+                document.getElementById('elite-username').value = '';
+                loadEliteMembers();
+            } catch (e) {
+                alert('فشل الاتصال بالخادم.');
+            }
+        });
+
+        // Requests list
+        async function loadRequests() {
+            const res = await fetch('/api/requests');
+            const list = await res.json();
+            const container = document.getElementById('requests-list');
+            container.innerHTML = '';
+            list.forEach(r => {
+                const row = document.createElement('div');
+                row.style.display = 'flex';
+                row.style.justifyContent = 'space-between';
+                row.style.alignItems = 'center';
+                row.style.padding = '0.6rem 0';
+                row.style.borderBottom = '1px solid rgba(255,255,255,0.1)';
+
+                const left = document.createElement('div');
+                left.innerHTML = `<strong>#${r.id}</strong> من: ${r.fromAgent} إلى: ${r.toAgent} - ${r.status}`;
+                const right = document.createElement('div');
+                right.style.display = 'flex';
+                right.style.gap = '0.4rem';
+
+                const approveBtn = document.createElement('button');
+                approveBtn.className = 'btn btn-outline';
+                approveBtn.textContent = 'موافقة';
+                approveBtn.onclick = async () => {
+                    await fetch(`/api/requests/${r.id}/approve`, { method: 'PUT' });
+                    loadRequests();
+                };
+
+                const rejectBtn = document.createElement('button');
+                rejectBtn.className = 'btn';
+                rejectBtn.textContent = 'رفض';
+                rejectBtn.style.background = '#a00';
+                rejectBtn.onclick = async () => {
+                    await fetch(`/api/requests/${r.id}/reject`, { method: 'PUT' });
+                    loadRequests();
+                };
+
+                const accessBtn = document.createElement('button');
+                accessBtn.className = 'btn btn-gold';
+                accessBtn.textContent = 'فتح قناة';
+                accessBtn.onclick = async () => {
+                    await fetch(`/api/requests/${r.id}/grant-access`, { method: 'POST' });
+                    loadRequests();
+                };
+
+                right.appendChild(approveBtn);
+                right.appendChild(rejectBtn);
+                right.appendChild(accessBtn);
+
+                row.appendChild(left);
+                row.appendChild(right);
+                container.appendChild(row);
+            });
+        }
+
+        document.getElementById('refresh-requests').addEventListener('click', loadRequests);
+
+        document.getElementById('emergency-sweep').addEventListener('click', async () => {
+            const res = await fetch('/api/emergency/sweep', { method: 'POST' });
+            const data = await res.json();
+            const container = document.getElementById('ahmad-log');
+            addLogLine(container, `🚨 تم تنفيذ مسح الطوارئ. الطلبات المعلقة: ${data.report.pendingRequests.length}`);
+        });
+
+        document.getElementById('send-ahmad').addEventListener('click', () => {
+            const msg = document.getElementById('ahmad-message').value.trim();
+            if (!msg) return;
+            socket.emit('ceo_chat_message', msg);
+            const log = document.getElementById('ahmad-log');
+            addLogLine(log, `📤 أنت: ${msg}`);
+            document.getElementById('ahmad-message').value = '';
+        });
+
+        // Initial load
+        loadEliteMembers();
+        loadRequests();
+    </script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>911 E-SPORTS | سجلات العمليات (Operation Logs Vault)</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .log-entry { display:flex; justify-content:space-between; padding: 1rem; border-bottom: 1px solid #333; transition: 0.3s; }
+        .log-entry:hover { background: rgba(212, 175, 55, 0.05); }
+        .log-time { color: var(--text-muted); font-family: monospace; }
+        .log-action { color: var(--text-light); }
+        .log-user { color: var(--primary-gold); font-weight: bold; }
+    </style>
+</head>
+<body data-theme="dark">
+    <header class="navbar admin-navbar" style="border-bottom: 1px solid var(--primary-gold); background: var(--glass-bg);">
+        <div class="admin-navbar-logo-section">
+            <a href="admin.html" class="logo-link"><img src="gold-lion-logo.png" alt="911 Logo" style="height: 50px;"></a>
+            <h3 style="color: var(--primary-gold); margin: 0;">سجلات العمليات | The Operation Logs Vault</h3>
+        </div>
+        <div class="admin-navbar-controls">
+            <a href="admin.html" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">العودة للرئيسية</a>
+        </div>
+    </header>
+
+    <main class="admin-dashboard" style="padding-top: 120px;">
+        <div class="admin-container">
+            <section class="admin-content" style="width: 100%;">
+                <h1 class="admin-title">خزنة السجلات والإدارة (The Vault)</h1>
+                
+                <div class="admin-features-grid" style="display: grid; grid-template-columns: 1fr; gap: 2rem;">
+                    
+                    <!-- Agent Abdullah Terminal -->
+                    <div class="admin-panel mb-4" style="grid-column: span 2;">
+                        <h2 class="panel-title">غرفة السجلات والحماية (Agent Abdullah)</h2>
+                        <div style="display:flex; gap: 2rem; flex-wrap: wrap;">
+                            <div style="flex:1; min-width: 250px; background: #111; border: 1px solid #ff4c4c; border-radius: 8px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 2rem;">
+                                <div style="font-size: 4rem; margin-bottom:1rem; text-shadow: 0 0 20px #ff4c4c;">🛡️</div>
+                                <h3 style="color:#ff4c4c; margin-bottom:0.5rem;">الوكيل: عبدالله</h3>
+                                <p style="font-size:0.8rem; color:var(--text-muted); text-align:center;">خبير السجلات والأمن السيبراني (Neural Link)</p>
+                            </div>
+                            
+                            <div style="flex:2; min-width: 300px; background: #0a0a0a; border: 1px solid var(--glass-border); border-radius: 8px; display: flex; flex-direction: column;">
+                                <div id="agent-terminal" style="flex: 1; padding: 1rem; overflow-y: auto; height: 250px; display: flex; flex-direction: column; gap: 0.8rem;">
+                                    <div style="align-self: center; background: rgba(255,255,255,0.05); color: #888; padding: 0.3rem 0.8rem; border-radius: 10px; font-size: 0.8rem;">أنظمة التتبع الفوري تعمل. بانتظار استخراج سجلات العمليات.</div>
+                                </div>
+                                <div style="display: flex; border-top: 1px solid var(--glass-border); padding: 0.5rem; background: #151515;">
+                                    <input type="text" id="agent-input" placeholder="اطلب من عبدالله تقريراً عن العمليات..." autocomplete="off" style="flex: 1; background: transparent; border: none; color: white; outline: none; padding: 0.5rem; font-family: inherit;">
+                                    <button id="agent-send" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem; border-color:#ff4c4c; color:#ff4c4c;">إرسال لعبدالله</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- The Footprint -->
+                    <div class="admin-panel mb-4" style="grid-column: span 2;">
+                        <h2 class="panel-title">تتبع الأثر المرئي (The Footprint)</h2>
+                        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom: 1rem;">سجل صارم يوثق كل نقرة وتعديل بالصور والفيديو للأدلة الجنائية الرقمية.</p>
+                        
+                        <table style="width: 100%; text-align: right; border-collapse: collapse;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid var(--primary-gold); color: #FFC107;">
+                                    <th style="padding: 1rem;">الوقت</th>
+                                    <th style="padding: 1rem;">المستخدم</th>
+                                    <th style="padding: 1rem;">ال%,1'!</th>
+                                    <th style="padding: 1rem;">التوثيق المرئي</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #333;">
+                                    <td style="padding: 1rem; color: #4CAF50;">03:15 AM</td>
+                                    <td style="padding: 1rem;">Manager_Ali</td>
+                                    <td style="padding: 1rem;">تغيير سعر "جيرسي 911" من $50 إلى $45</td>
+                                    <td style="padding: 1rem;">
+                                        <button class="btn btn-outline" style="padding: 0.3rem 0.6rem; font-size:0.8rem;" onclick="alert('عرض لقطة شاشة:\n\n[صورة تظهر شاشة Ali وهو يقوم بتعديل السعر الساعة 3:15 فجراً من جهاز Mac]')">🖼️ عرض اللقطة</button>
+                                    </td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #333;">
+                                    <td style="padding: 1rem; color: #4CAF50;">02:30 AM</td>
+                                    <td style="padding: 1rem;">Content_Farah</td>
+                                    <td style="padding: 1rem;">نشر مقال: "تغطية اليوم الأول للبطولة"</td>
+                                    <td style="padding: 1rem;">
+                                        <button class="btn btn-outline" style="padding: 0.3rem 0.6rem; font-size:0.8rem;" onclick="alert('ملف فيديو مدته 5 ثوانٍ يوثق عملية الرفع والنشر.')">🎥 عرض السجل</button>
+                                    </td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #333; background: rgba(255, 76, 76, 0.1);">
+                                    <td style="padding: 1rem; color: #ff4c4c;">01:10 AM</td>
+                                    <td style="padding: 1rem;">Unknown_IP</td>
+                                    <td style="padding: 1rem; color: #ff4c4c;">محاولة فاشلة لحذف لاعب (تم الحظر)</td>
+                                    <td style="padding: 1rem;">
+                                        <button class="btn btn-outline" style="padding: 0.3rem 0.6rem; font-size:0.8rem; border-color:#ff4c4c; color:#ff4c4c;" onclick="alert('الهجوم تم صده وإحداثيات الـ IP تم التقاطها: 192.168.1.100 (Location: Proxy Server)')">🔴 تفاصيل الهجوم</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- CEO Morning Briefing -->
+                    <div class="admin-panel mb-4">
+                        <h2 class="panel-title">التقرير الصباحي الآلي (CEO Morning Briefing)</h2>
+                        <div style="background:var(--card-bg); padding:1.5rem; border:1px solid var(--glass-border); border-radius:8px; text-align:center;">
+                            <div style="font-size:3rem; margin-bottom:1rem;">☕</div>
+                            <h3 style="color:var(--text-light); margin-bottom:0.5rem;">جاهزية الإرسال: 9:00 صباحاً</h3>
+                            <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.5rem;">ملخص شامل يُرسل يومياً إلى بريد القائد أحمد يحتوي على (المبيعات، الرعايات، سير البطولات).</p>
+                            <button class="btn btn-gold" style="width:100%;" onclick="alert('محاكاة الإرسال:\n\nتم توليد ملف PDF.\nتم الإرسال لبريد المدير التنفيذي بنجاح!\n\nمحتوى التقرير المختصر:\n- المبيعات اليوم: $12k\n- بطولات الفالورانت: تأهّلنا للنهائي\n- الرعاة: تقرير Ooredoo الإيجابي.')">محاكاة إرسال تقرير اليوم (PDF Simulator) 📄</button>
+                        </div>
+                    </div>
+            </section>
+        </div>
+    </main>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            try {
+                const socket = io();
+
+                // AI Terminal Logic
+                const termInfo = document.getElementById('agent-terminal');
+                const termInput = document.getElementById('agent-input');
+                const termBtn = document.getElementById('agent-send');
+
+                const appendMsg = (sender, msg, color) => {
+                    const div = document.createElement('div');
+                    div.style.background = sender === 'CEO' ? 'rgba(212,175,55,0.1)' : 'var(--bg-color)';
+                    div.style.padding = '0.8rem';
+                    div.style.borderRadius = '8px';
+                    div.style.border = `1px solid ${sender === 'CEO' ? 'rgba(212,175,55,0.3)' : '#333'}`;
+                    div.innerHTML = `<strong style="color:${color}; margin-bottom:0.3rem; display:block;">${sender}</strong><span style="color:#eee; font-size:0.9rem;">${msg}</span>`;
+                    termInfo.appendChild(div);
+                    termInfo.scrollTop = termInfo.scrollHeight;
+                };
+
+                socket.on('ai_chat_message', (payload) => {
+                    if (payload.agent === 'عبدالله' || payload.agent === 'فهودي') {
+                        appendMsg(payload.agent, payload.msg, payload.color);
+                    }
+                });
+
+                if(termBtn) {
+                    const sendToAgent = () => {
+                        const txt = termInput.value.trim();
+                        if(!txt) return;
+                        appendMsg('CEO', txt, '#FFD700');
+                        socket.emit('ceo_chat_message', "يا عبدالله: " + txt);
+                        termInput.value = '';
+                    };
+                    termBtn.onclick = sendToAgent;
+                    termInput.onkeypress = (e) => { if(e.key === 'Enter') sendToAgent(); };
+                }
+            } catch(e) {}
+        });
+    </script>
+</body>
+</html>
+
+
+

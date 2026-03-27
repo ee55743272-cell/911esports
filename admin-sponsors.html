@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>911 E-SPORTS | عقود الرعايات (Partnership Galaxy)</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .kanban-board { display: flex; gap: 1.5rem; overflow-x: auto; padding-bottom: 1rem; }
+        .kanban-col { background: var(--bg-color); border: 1px solid var(--glass-border); border-radius: 8px; flex: 1; min-width: 250px; padding: 1rem; }
+        .kanban-card { background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 4px; padding: 1rem; margin-bottom: 1rem; cursor: grab; }
+    </style>
+</head>
+<body data-theme="dark">
+    <header class="navbar admin-navbar" style="border-bottom: 1px solid var(--primary-gold); background: var(--glass-bg);">
+        <div class="admin-navbar-logo-section">
+            <a href="admin.html" class="logo-link">
+                <img src="gold-lion-logo.png" alt="911 Logo" style="height: 50px;">
+            </a>
+            <h3 style="color: var(--primary-gold); margin: 0;">عقود الرعايات | The Partnership Galaxy</h3>
+        </div>
+        <div class="admin-navbar-controls">
+            <a href="admin.html" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">العودة للرئيسية</a>
+        </div>
+    </header>
+
+    <main class="admin-dashboard" style="padding-top: 120px;">
+        <div class="admin-container">
+            <section class="admin-content" style="width: 100%;">
+                <h1 class="admin-title">منظومة عقود الرعاة (Investors Relations) <span style="font-size:12px;color:#00ff00;background:#003300;padding:4px 8px;border-radius:10px;vertical-align:middle;margin-right:10px;" id="api-status"></span></h1>
+                
+                <div class="admin-features-grid" style="display: grid; grid-template-columns: 1fr; gap: 2rem;">
+                    <!-- Agent Khalid Terminal -->
+                    <div class="admin-panel">
+                        <h2 class="panel-title">غرفة العلاقات الاستثمارية (Agent Khalid)</h2>
+                        <div style="display:flex; flex-direction:column; gap: 1rem; border: 1px solid #4CAF50; border-radius: 8px; padding: 1rem; background: #0a0a0a;">
+                            <div style="display:flex; align-items:center; gap: 1rem;">
+                                <div style="font-size: 3rem; text-shadow: 0 0 15px #4CAF50;">🤝</div>
+                                <div>
+                                    <h3 style="color:#4CAF50; margin-bottom:0.2rem;">الوكيل: خالد</h3>
+                                    <p style="font-size:0.8rem; color:var(--text-muted);">خبير الرعايات والعلاقات العامة (Neural Link)</p>
+                                </div>
+                            </div>
+                            
+                            <div id="agent-terminal" style="flex: 1; padding: 1rem; overflow-y: auto; height: 180px; display: flex; flex-direction: column; gap: 0.8rem; background: #111; border: 1px solid var(--glass-border); border-radius: 5px;">
+                                <div style="align-self: center; background: rgba(255,255,255,0.05); color: #888; padding: 0.3rem 0.8rem; border-radius: 10px; font-size: 0.8rem;">بانتظار توجيهات الشراكات الاستراتيجية...</div>
+                            </div>
+                            
+                            <div style="display: flex; gap: 0.5rem;">
+                                <input type="text" id="agent-input" placeholder="اطلب من خالد صياغة عرض رعاية..." autocomplete="off" style="flex: 1; background: #151515; border: 1px solid #333; color: white; outline: none; padding: 0.5rem; font-family: inherit; border-radius:4px;">
+                                <button id="agent-send" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem; border-color:#4CAF50; color:#4CAF50;">إرسال لخالد</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kanban Pipeline -->
+                    <div class="admin-panel">
+                        <h2 class="panel-title">عالم المفاوضات السرية (Pitch Pipeline)</h2>
+                        <div class="kanban-board">
+                            <div class="kanban-col">
+                                <h3 style="color:var(--text-light); margin-bottom:1rem; border-bottom:1px solid #333; padding-bottom:0.5rem;">عروض مرسلة (Sent)</h3>
+                                <div class="kanban-card">عرض شركة طيران Q<br><span style="font-size:0.8rem; color:var(--text-muted);">بواسطة: أحمد هشام</span></div>
+                            </div>
+                            <div class="kanban-col">
+                                <h3 style="color:var(--primary-gold); margin-bottom:1rem; border-bottom:1px solid #333; padding-bottom:0.5rem;">قيد التفاوض (Negotiating)</h3>
+                                <div class="kanban-card" style="border-left: 3px solid var(--primary-gold);">عرض مشروب طاقة R<br><span style="font-size:0.8rem; color:var(--text-muted);">المرحلة: تعديل الميزانية</span></div>
+                            </div>
+                            <div class="kanban-col">
+                                <h3 style="color:#4CAF50; margin-bottom:1rem; border-bottom:1px solid #333; padding-bottom:0.5rem;">تم التوقيع (Signed)</h3>
+                                <div class="kanban-card" style="border-left: 3px solid #4CAF50;">شركة الاتصالات O<br><span style="font-size:0.8rem; color:var(--text-muted);">عقد يمتد لـ 3 سنوات</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Partner Perks -->
+                    <div class="admin-panel mb-4">
+                        <h2 class="panel-title">الهدايا والامتيازات (Partner Perks)</h2>
+                        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-color); padding:1rem; border-radius:8px; border:1px solid var(--glass-border);">
+                            <div>
+                                <h3 style="font-size: 1.1rem; margin-bottom:0.3rem;">نظام الإهداء الآلي لموظفي الشركة الراعية</h3>
+                                <p style="font-size: 0.9rem; color:var(--text-muted);">إرسال أكواد خصم 30% للمتجر بمناسبة اليوم الوطني.</p>
+                            </div>
+                            <button class="btn btn-outline" style="padding: 0.5rem 1rem;" onclick="alert('تم إرسال 500 كود خصم حصري لمدير العلاقات بالشركة.')">تفعيل وإرسال</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const apiStatus = document.getElementById('api-status');
+            apiStatus.innerText = `🔴 API Sync: Disconnected`;
+
+            try {
+                const socket = io();
+                socket.on('connect', () => {
+                    apiStatus.innerText = `🟢 API Sync: Connected via WebSockets`;
+                });
+
+                // AI Terminal Logic
+                const termInfo = document.getElementById('agent-terminal');
+                const termInput = document.getElementById('agent-input');
+                const termBtn = document.getElementById('agent-send');
+
+                const appendMsg = (sender, msg, color) => {
+                    const div = document.createElement('div');
+                    div.style.background = sender === 'CEO' ? 'rgba(212,175,55,0.1)' : 'var(--bg-color)';
+                    div.style.padding = '0.8rem';
+                    div.style.borderRadius = '8px';
+                    div.style.border = `1px solid ${sender === 'CEO' ? 'rgba(212,175,55,0.3)' : '#333'}`;
+                    div.innerHTML = `<strong style="color:${color}; margin-bottom:0.3rem; display:block;">${sender}</strong><span style="color:#eee; font-size:0.9rem;">${msg}</span>`;
+                    termInfo.appendChild(div);
+                    termInfo.scrollTop = termInfo.scrollHeight;
+                };
+
+                socket.on('ai_chat_message', (payload) => {
+                    if (payload.agent === 'خالد' || payload.agent === 'فهودي') {
+                        appendMsg(payload.agent, payload.msg, payload.color);
+                    }
+                });
+
+                if(termBtn) {
+                    const sendToAgent = () => {
+                        const txt = termInput.value.trim();
+                        if(!txt) return;
+                        appendMsg('CEO', txt, '#FFD700');
+                        socket.emit('ceo_chat_message', "يا خالد: " + txt);
+                        termInput.value = '';
+                    };
+                    termBtn.onclick = sendToAgent;
+                    termInput.onkeypress = (e) => { if(e.key === 'Enter') sendToAgent(); };
+                }
+            } catch(e) {}
+        });
+    </script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>911 E-SPORTS | غرفة العمليات (War Room)</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .win-btn { font-size: 2rem; width: 100%; padding: 2rem; background: linear-gradient(135deg, #a80000, #ff0000); border: 2px solid #ff4c4c; border-radius: 12px; font-weight: 900; letter-spacing: 2px; text-shadow: 0 0 10px rgba(0,0,0,0.5); cursor: pointer; transition: 0.3s; }
+        .win-btn:hover { transform: scale(1.02); box-shadow: 0 0 30px rgba(255, 0, 0, 0.6); }
+        .win-btn.active { background: linear-gradient(135deg, #C08A1E, #FFD700); border-color: #FFEA00; color: #000; text-shadow: none; box-shadow: 0 0 50px rgba(255, 215, 0, 0.8); }
+    </style>
+</head>
+<body data-theme="dark">
+    <header class="navbar admin-navbar" style="border-bottom: 1px solid var(--primary-gold); background: var(--glass-bg);">
+        <div class="admin-navbar-logo-section">
+            <a href="admin.html" class="logo-link">
+                <img src="gold-lion-logo.png" alt="911 Logo" style="height: 50px;">
+            </a>
+            <h3 style="color: var(--primary-gold); margin: 0;">غرفة العمليات | War Room Operations</h3>
+        </div>
+        <div class="admin-navbar-controls">
+            <a href="admin.html" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;">العودة للرئيسية</a>
+        </div>
+    </header>
+
+    <main class="admin-dashboard" style="padding-top: 120px;">
+        <div class="admin-container">
+            <section class="admin-content" style="width: 100%;">
+                <h1 class="admin-title">نظام إدارة البطولات (Tournament Hub) <span style="font-size:12px;color:#00ff00;background:#003300;padding:4px 8px;border-radius:10px;vertical-align:middle;margin-right:10px;" id="api-status"></span></h1>
+                
+                <div class="admin-features-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    
+                    <!-- The Scout Database -->
+                    <div class="admin-panel mb-4">
+                        <h2 class="panel-title">تحليل استخبارات الخصوم (The Scouting Hub)</h2>
+                        <div style="margin-bottom: 1rem; display: flex; gap: 1rem;">
+                            <select style="flex:1; padding: 0.8rem; background: #111; border: 1px solid var(--primary-gold); color: white; border-radius: 4px;">
+                                <option>اختر الفريق الخصم للمباراة القادمة...</option>
+                                <option selected>الفريق السنغافوري X-Ray</option>
+                                <option>الفريق الروسي Tundra</option>
+                            </select>
+                        </div>
+                        <div style="background: rgba(255, 76, 76, 0.1); border: 1px solid #ff4c4c; padding: 1.5rem; border-radius: 8px;">
+                            <h3 style="color: #ff4c4c; margin-bottom: 1rem; border-bottom: 1px solid #333; padding-bottom: 0.5rem;">تقرير مساعد المدرب AI (مبني على آخر 10 مباريات):</h3>
+                            <ul style="list-style: none; padding: 0; color: var(--text-light); line-height: 1.8;">
+                                <li>🎯 <strong>نقطة الضعف القاتلة:</strong> الخصم بيموت بنسبة <span style="color:#ff4c4c; font-weight:bold; font-size:1.2rem;">70%</span> لو هاجمناه من جهة اليمين في الجولة البيستول.</li>
+                                <li>🗺️ <strong>الماب المفضلة للخصم:</strong> Bind (نسبة فوزهم 85%).</li>
+                                <li>⚠️ <strong>أسلوب اللعب:</strong> اندفاعي في أول 30 ثانية ثم خمول تكتيكي.</li>
+                            </ul>
+                            <button class="btn btn-outline" style="width: 100%; margin-top: 1rem; border-color:#ff4c4c; color:#ff4c4c;" onclick="alert('تم إرسال التقرير السري فوراً إلى شاشة مدرب 911 و IGL الفريق.')">إرسال التوجيهات للمدرب 📡</button>
+                        </div>
+                    </div>
+
+                    <!-- Agent Mansour Terminal -->
+                    <div class="admin-panel mb-4">
+                        <h2 class="panel-title">غرفة الإدارة الرياضية (Agent Mansour)</h2>
+                        <div style="display:flex; flex-direction:column; gap: 1rem; border: 1px solid var(--primary-gold); border-radius: 8px; padding: 1rem; background: #0a0a0a;">
+                            <div style="display:flex; align-items:center; gap: 1rem;">
+                                <div style="font-size: 3rem; text-shadow: 0 0 15px var(--primary-gold);">🏆</div>
+                                <div>
+                                    <h3 style="color:var(--primary-gold); margin-bottom:0.2rem;">الوكيل: منصور</h3>
+                                    <p style="font-size:0.8rem; color:var(--text-muted);">مدير البطولات وجدولة الفرق (Neural Link)</p>
+                                </div>
+                            </div>
+                            
+                            <div id="agent-terminal" style="flex: 1; padding: 1rem; overflow-y: auto; height: 180px; display: flex; flex-direction: column; gap: 0.8rem; background: #111; border: 1px solid var(--glass-border); border-radius: 5px;">
+                                <div style="align-self: center; background: rgba(255,255,255,0.05); color: #888; padding: 0.3rem 0.8rem; border-radius: 10px; font-size: 0.8rem;">بانتظار نتائج المباريات أو التوجيهات الرياضية...</div>
+                            </div>
+                            
+                            <div style="display: flex; gap: 0.5rem;">
+                                <input type="text" id="agent-input" placeholder="اطلب من منصور تقريراً رياضياً..." autocomplete="off" style="flex: 1; background: #151515; border: 1px solid #333; color: white; outline: none; padding: 0.5rem; font-family: inherit; border-radius:4px;">
+                                <button id="agent-send" class="btn btn-gold" style="padding: 0.5rem 1rem; font-size: 0.9rem;">إرسال</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Coverage Sync -->
+                    <div class="admin-panel mb-4" style="grid-column: span 2; text-align: center;">
+                        <h2 class="panel-title">التغطية اللحظية (Live Coverage Sync)</h2>
+                        <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 1.5rem;">تحديث ثيم الموقع للون الذهبي الاحتفالي فور انتصار الفريق 911 🔥</p>
+                        <button class="win-btn" id="win-btn">إعلان الانتصار (VICTORY) 🏆</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const apiStatus = document.getElementById('api-status');
+            apiStatus.innerText = `🔴 API Sync: Disconnected`;
+            let globalSocket = null;
+
+            try {
+                const socket = io();
+                globalSocket = socket;
+                
+                socket.on('connect', () => {
+                    apiStatus.innerText = `🟢 API Sync: Connected via WebSockets`;
+                });
+
+                // AI Terminal Logic
+                const termInfo = document.getElementById('agent-terminal');
+                const termInput = document.getElementById('agent-input');
+                const termBtn = document.getElementById('agent-send');
+
+                const appendMsg = (sender, msg, color) => {
+                    const div = document.createElement('div');
+                    div.style.background = sender === 'CEO' ? 'rgba(212,175,55,0.1)' : 'var(--bg-color)';
+                    div.style.padding = '0.8rem';
+                    div.style.borderRadius = '8px';
+                    div.style.border = `1px solid ${sender === 'CEO' ? 'rgba(212,175,55,0.3)' : '#333'}`;
+                    div.innerHTML = `<strong style="color:${color}; margin-bottom:0.3rem; display:block;">${sender}</strong><span style="color:#eee; font-size:0.9rem;">${msg}</span>`;
+                    termInfo.appendChild(div);
+                    termInfo.scrollTop = termInfo.scrollHeight;
+                };
+
+                socket.on('ai_chat_message', (payload) => {
+                    if (payload.agent === 'منصور' || payload.agent === 'فهودي') {
+                        appendMsg(payload.agent, payload.msg, payload.color);
+                    }
+                });
+
+                if(termBtn) {
+                    const sendToAgent = () => {
+                        const txt = termInput.value.trim();
+                        if(!txt) return;
+                        appendMsg('CEO', txt, '#FFD700');
+                        socket.emit('ceo_chat_message', "يا منصور: " + txt);
+                        termInput.value = '';
+                    };
+                    termBtn.onclick = sendToAgent;
+                    termInput.onkeypress = (e) => { if(e.key === 'Enter') sendToAgent(); };
+                }
+
+                socket.on('tournament_win', (t) => {
+                    document.getElementById('win-btn').innerHTML = `تم تأكيد الانتصار رقم ${t.wins} 🏆`;
+                });
+            } catch(e) {}
+
+            document.getElementById('win-btn').addEventListener('click', function() {
+                if(!this.classList.contains('active')) {
+                    this.classList.add('active');
+                    this.innerHTML = `جاري رفع راية الانتصار للعرين... 👑`;
+                    
+                    document.documentElement.style.setProperty('--bg-color', '#1a1300');
+                    document.documentElement.style.setProperty('--card-bg', '#261b00');
+                    
+                    if(globalSocket) {
+                        globalSocket.emit('simulate_win');
+                    }
+                    
+                    alert("تم إعلان الانتصار للبث المباشر وللذكاء المركزي! 💛");
+                } else {
+                    this.classList.remove('active');
+                    this.innerHTML = "إعلان الانتصار (VICTORY) 🏆";
+                    document.documentElement.style.removeProperty('--bg-color');
+                    document.documentElement.style.removeProperty('--card-bg');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+

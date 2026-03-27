@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>911 E-SPORTS | الموقع تحت الصيانة</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { margin: 0; padding: 0; background: radial-gradient(circle at top, #090b13, #000); color: #fff; font-family: 'Amiri', sans-serif; }
+        .maintenance-wrapper { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2.5rem 2rem; }
+        .maintenance-wrapper h1 { font-size: 3rem; margin-bottom: 1rem; letter-spacing: 0.06em; }
+        .maintenance-wrapper p { font-size: 1.2rem; color: rgba(255,255,255,0.8); max-width: 640px; }
+        .maintenance-logo { max-width: 260px; width: 100%; height: auto; margin-bottom: 1.5rem; border-radius: 50%; animation: vanishReappear 3s ease-in-out infinite; }
+        @keyframes vanishReappear {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .maintenance-logo:hover { opacity: 1; }
+        .countdown { margin-top: 2rem; font-size: 2.4rem; letter-spacing: 0.08em; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .countdown span { background: rgba(255,255,255,0.08); padding: 0.9rem 1.3rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15); min-width: 90px; }
+        .countdown label { display: block; font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-top: 0.35rem; }
+        .footer { margin-top: 3rem; font-size: 0.9rem; color: rgba(255,255,255,0.6); }
+
+        @media (max-width: 600px) {
+            .maintenance-wrapper { padding: 1.5rem 1rem; }
+            .maintenance-wrapper h1 { font-size: 2.4rem; }
+            .maintenance-wrapper p { font-size: 1rem; }
+            .countdown { font-size: 2rem; gap: 0.75rem; }
+            .countdown span { padding: 0.75rem 1.1rem; min-width: 70px; }
+            .footer { font-size: 0.85rem; margin-top: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="maintenance-wrapper">
+        <img src="gold-lion-logo.png" alt="911 E-SPORTS شعار" class="maintenance-logo">
+        <h1>🔧 الموقع تحت الصيانة</h1>
+        <p>جيش 911 يعمل الآن على تجهيز إطلاق رسمي لا مثيل له. سنعود قريباً تماماً عند الساعة <strong>1:00 مساءً بتوقيت الدوحة</strong>.</p>
+
+        <div class="countdown" id="countdown">
+            <span><span id="hours">00</span><label>ساعات</label></span>
+            <span><span id="minutes">00</span><label>دقائق</label></span>
+            <span><span id="seconds">00</span><label>ثواني</label></span>
+        </div>
+
+        <div class="footer">يمكنك تحديث الصفحة بعد انتهاء العد التنازلي أو الانتظار حتى يتم إعادة التشغيل تلقائياً.</div>
+    </div>
+
+    <script>
+        const countdownEl = {
+            hours: document.getElementById('hours'),
+            minutes: document.getElementById('minutes'),
+            seconds: document.getElementById('seconds')
+        };
+
+        function getDohaNow() {
+            const now = new Date();
+            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+            return new Date(utc + 3 * 60 * 60 * 1000);
+        }
+
+        function updateCountdown() {
+            const now = getDohaNow();
+            const target = new Date(now);
+            target.setHours(13, 0, 0, 0);
+
+            // If we're already past the target today, count down to tomorrow 1:00 PM Doha
+            if (now >= target) {
+                target.setDate(target.getDate() + 1);
+            }
+
+            const diff = target - now;
+            const seconds = Math.floor((diff / 1000) % 60);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+
+            // Auto-redirect when countdown reaches zero
+            if (diff <= 0) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            countdownEl.hours.textContent = String(hours).padStart(2, '0');
+            countdownEl.minutes.textContent = String(minutes).padStart(2, '0');
+            countdownEl.seconds.textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>

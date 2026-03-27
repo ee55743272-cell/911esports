@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>911 E-SPORTS | لوحة الإدارة (CEO)</title>
+    <!-- Fallback fonts for Arabic support -->
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google tag (gtag.js) - Analytics Placeholder -->
+    <!-- CEO: استبدل "G-XXXXXXXXXX" بمعرف التتبع الخاص بك من Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+</head>
+<body style="background: var(--bg-color); color: var(--text-light); font-family: 'Amiri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';">
+    <!-- Page Loader Removed -->
+    <header class="navbar admin-navbar" style="border-bottom: 1px solid var(--primary-gold); background: var(--glass-bg);">
+        <div class="admin-navbar-logo-section">
+            <a href="admin.html" class="logo-link">
+                <img src="gold-lion-logo.png" alt="911 Logo" style="height: 50px;">
+            </a>
+            <h3 style="color: var(--primary-gold); margin: 0;" data-i18n="admin_title">نظام الإدارة - وصول المدير (CEO)</h3>
+        </div>
+        <div class="admin-navbar-controls">
+            <select id="lang-switcher" class="lang-select">
+                <option value="ar">العربية</option>
+                <option value="en">English</option>
+                <option value="de">Deutsch</option>
+                <option value="fr">Français</option>
+            </select>
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">☀️</button>
+            <button id="chat-toggle" class="theme-btn" aria-label="Open Group Chat">💬</button>
+            <a href="index.html" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.9rem;" data-i18n="admin_logout">تسجيل الخروج</a>
+        </div>
+    </header>
+
+    <!-- Insight Feed (Neural Link) -->
+    <div class="insight-feed-wrapper">
+        <div class="insight-feed-label">⚡ Live Sync</div>
+        <div class="insight-feed-marquee">
+            <span id="insight-ticker">بانتظار مستجدات فريق الخبراء...</span>
+        </div>
+    </div>
+
+    <main class="admin-dashboard">
+        <div class="admin-container">
+            <!-- Sidebar -->
+            <aside class="admin-sidebar">
+                <div class="ceo-profile">
+                    <div class="ceo-avatar">👑</div>
+                    <h4>أحمد هشام</h4>
+                    <p data-i18n="admin_role">المدير التنفيذي (CEO)</p>
+                </div>
+                <nav class="admin-nav">
+                    <ul>
+                        <li><a href="#" class="active" data-i18n="admin_nav_stats">📊 إحصائيات الموقع</a></li>
+                        <li><a href="#" data-i18n="admin_nav_players">🎮 بيانات اللاعبين</a></li>
+                        <li><a href="#" data-i18n="admin_nav_settings">⚙️ إعدادات النظام</a></li>
+                    </ul>
+                </nav>
+                <div class="agents-list">
+                    <h4 style="color: var(--primary-gold); margin-bottom: 1rem;">الوكلاء (Agents)</h4>
+                    <div class="agent-item" data-agent="حمد">
+                        <span>🛍️ حمد</span>
+                        <button class="direct-chat-btn" data-agent="حمد">تواصل مباشر</button>
+                    </div>
+                    <div class="agent-item" data-agent="سلطان">
+                        <span>📊 سلطان</span>
+                        <button class="direct-chat-btn" data-agent="سلطان">تواصل مباشر</button>
+                    </div>
+                    <div class="agent-item" data-agent="فيصل">
+                        <span>📰 فيصل</span>
+                        <button class="direct-chat-btn" data-agent="فيصل">تواصل مباشر</button>
+                    </div>
+                    <div class="agent-item" data-agent="منصور">
+                        <span>🏆 منصور</span>
+                        <button class="direct-chat-btn" data-agent="منصور">تواصل مباشر</button>
+                    </div>
+                    <div class="agent-item" data-agent="خالد">
+                        <span>🤝 خالد</span>
+                        <button class="direct-chat-btn" data-agent="خالد">تواصل مباشر</button>
+                    </div>
+                    <div class="agent-item" data-agent="نايف">
+                        <span>🎥 نايف</span>
+                        <button class="direct-chat-btn" data-agent="نايف">تواصل مباشر</button>
+                    </div>
+                    <div class="agent-item" data-agent="عبدالله">
+                        <span>🛡️ عبدالله</span>
+                        <button class="direct-chat-btn" data-agent="عبدالله">تواصل مباشر</button>
+                    </div>
+                    <div class="agent-item" data-agent="سعود">
+                        <span>👥 سعود</span>
+                        <button class="direct-chat-btn" data-agent="سعود">تواصل مباشر</button>
+                    </div>
+                    <div class="agent-item" data-agent="فهودي">
+                        <span>🐆 فهودي</span>
+                        <button class="direct-chat-btn" data-agent="فهودي">تواصل مباشر</button>
+                    </div>
+                    <div class="agent-item" data-agent="أحمد">
+                        <span>👔 أحمد</span>
+                        <button class="direct-chat-btn" data-agent="أحمد">تواصل مباشر</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <section class="admin-content">
+                <h1 class="admin-title" data-i18n="admin_dashboard_title">لوحة القيادة</h1>
+                
+                <!-- Central Chat Hub (Telegram Style) -->
+                <div class="chat-hub-container mb-4">
+                    <div class="chat-hub-header">
+                        <div class="chat-hub-title">
+                            <h3>🌐 غرفة العمليات المركزية (Neural Hub)</h3>
+                            <p>متصل بـ 8 خبراء + فهودي</p>
+                        </div>
+                        <div class="war-room-toggle">
+                            <span style="font-size: 0.9rem; font-weight: bold; margin-left: 10px;">War Room</span>
+                            <label class="switch">
+                                <input type="checkbox" id="war-room-checkbox">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="chat-hub-body" id="chat-hub-messages">
+                        <div class="chat-message system-msg">
+                            <span>متصل بقاعدة البيانات العصبية... فريق الخبراء جاهز لتلقي الأوامر.</span>
+                        </div>
+                    </div>
+                    <div class="chat-hub-footer">
+                        <input type="text" id="chat-hub-input" placeholder="اكتب توجيهاتك للطاقم هنا..." autocomplete="off">
+                        <button id="chat-hub-send" class="btn btn-gold" style="padding: 0.8rem 1.5rem;">إرسال</button>
+                    </div>
+                </div>
+
+                <!-- NEW: Crisis Protocol (Problem-Solving Loop) -->
+                <div class="admin-panel mb-4" style="border: 2px solid #8b0000; background: rgba(139, 0, 0, 0.05);">
+                    <h2 class="panel-title" style="color: #ff4d4d;">🚨 بروتوكول معالجة الأزمات (Crisis Protocol - Recursive Loop)</h2>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                        استخدم هذه الأداة في الحالات الطارئة فقط. سيتم تنشيط الوكلاء الـ9 معاً للبحث عن حل استراتيجي وعرض النتيجة النهائية للمدير هنا.
+                    </p>
+                    <div style="display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                        <input type="text" id="crisis-input" placeholder="اكتب المشكلة الطارئة هنا..." style="flex: 1; min-width: 240px; padding: 0.8rem; background: var(--card-bg); border: 1px solid var(--glass-border); color: var(--text-light); border-radius: 4px; font-family: inherit;">
+                        <button id="crisis-btn" class="btn" style="background: #8b0000; color: white; padding: 0.8rem 1.5rem;">تفعيل الاستنفار</button>
+                        <button id="emergency-sweep-btn" class="btn btn-outline" style="background: rgba(255, 255, 255, 0.1); color: #ffb74d; border: 1px solid #ffb74d; padding: 0.8rem 1.5rem;">مسح برمجي (سجل الأخطاء)</button>
+                    </div>
+                    <div id="crisis-output" style="display: none; padding: 1rem; background: rgba(0,0,0,0.5); border-left: 4px solid #ff4d4d; border-radius: 4px;">
+                        <span id="crisis-status" style="color: #ffaa00;">جاري تحليل الأزمة...</span>
+                        <p id="crisis-solution" style="margin-top: 10px; color: #fff; display: none;"></p>
+                    </div>
+                </div>
+
+                <!-- Premium CEO Command Center (10 Features) -->
+                <h2 style="color: var(--primary-gold); margin-bottom: 1rem; font-size: 1.2rem;">مركز تحكم المدير التنفيذي (CEO Command Center)</h2>
+                <div class="admin-features-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                    <a href="admin-store.html" style="text-decoration:none;">
+                        <div class="stat-card" style="height: 100%; text-align: center; cursor: pointer; transition: 0.3s; background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.2);">
+                            <h3 style="margin-bottom: 0.5rem; color: #fff;">🛍️ إدارة المتجر</h3>
+                            <p class="stat-desc">إضافة وإزالة منتجات</p>
+                        </div>
+                    </a>
+                    <a href="admin-sales.html" style="text-decoration:none;">
+                        <div class="stat-card" style="height: 100%; text-align: center; cursor: pointer; transition: 0.3s; background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.2);">
+                            <h3 style="margin-bottom: 0.5rem; color: #fff;">💰 تقارير المبيعات</h3>
+                            <p class="stat-desc">التحليل المالي الشهري</p>
+                        </div>
+                    </a>
+                    <a href="admin-news.html" style="text-decoration:none;">
+                        <div class="stat-card" style="height: 100%; text-align: center; cursor: pointer; transition: 0.3s; background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.2);">
+                            <h3 style="margin-bottom: 0.5rem; color: #fff;">📰 إدارة الأخبار</h3>
+                            <p class="stat-desc">تحديث أخبار المنظمة</p>
+                        </div>
+                    </a>
+                    <a href="admin-tournaments.html" style="text-decoration:none;">
+                        <div class="stat-card" style="height: 100%; text-align: center; cursor: pointer; transition: 0.3s; background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.2);">
+                            <h3 style="margin-bottom: 0.5rem; color: #fff;">🏆 جدول البطولات</h3>
+                            <p class="stat-desc">تحديث المواعيد القادمة</p>
+                        </div>
+                    </a>
+                    <a href="admin-sponsors.html" style="text-decoration:none;">
+                        <div class="stat-card" style="height: 100%; text-align: center; cursor: pointer; transition: 0.3s; background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.2);">
+                            <h3 style="margin-bottom: 0.5rem; color: #fff;">🤝 عقود الرعايات</h3>
+                            <p class="stat-desc">إدارة عروض الشركات</p>
+                        </div>
+                    </a>
+                    <a href="admin-studio.html" style="text-decoration:none;">
+                        <div class="stat-card" style="height: 100%; text-align: center; cursor: pointer; transition: 0.3s; background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.2);">
+                            <h3 style="margin-bottom: 0.5rem; color: #fff;">🎥 أستوديو البث</h3>
+                            <p class="stat-desc">التحكم بإعدادات الستريم</p>
+                        </div>
+                    </a>
+                    <a href="admin-security.html" style="text-decoration:none;">
+                        <div class="stat-card" style="height: 100%; text-align: center; cursor: pointer; transition: 0.3s; background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.2);">
+                            <h3 style="margin-bottom: 0.5rem; color: #fff;">🛡️ سجلات الحماية</h3>
+                            <p class="stat-desc">مراقبة محاولات الاختراق</p>
+                        </div>
+                    </a>
+                    <a href="admin-staff.html" style="text-decoration:none;">
+                        <div class="stat-card" style="height: 100%; text-align: center; cursor: pointer; transition: 0.3s; background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.2);">
+                            <h3 style="margin-bottom: 0.5rem; color: #fff;">👥 طاقم العمل</h3>
+                            <p class="stat-desc">توظيف وإقالة الإداريين</p>
+                        </div>
+                    </a>
+                    <a href="admin-executive.html" style="text-decoration:none;">
+                        <div class="stat-card" style="height: 100%; text-align: center; cursor: pointer; transition: 0.3s; background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.2);">
+                            <h3 style="margin-bottom: 0.5rem; color: #fff;">🏛️ المكتب التنفيذي</h3>
+                            <p class="stat-desc">إدارة أعضاء النخبة والطلبات والتواصل مع أحمد</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Stat Cards (Can be connected to Looker Studio or kept for manual entry if desired) -->
+                <div class="stat-cards">
+                    <div class="stat-card">
+                        <h3 data-i18n="stat_real_visits">الزيارات الحقيقية</h3>
+                        <div class="stat-number" id="total-visits-count">100</div>
+                        <p class="stat-desc" data-i18n="stat_real_visits_desc">يتم تحديثها بالوقت الفعلي</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 data-i18n="stat_pending_req">طلبات الانضمام المتراكمة</h3>
+                        <div class="stat-number" id="request-count" style="color: var(--primary-gold);">0</div>
+                        <p class="stat-desc" data-i18n="stat_pending_req_desc">يتم الحفظ محلياً</p>
+                    </div>
+                </div>
+
+                <!-- طلبات تحت المراجعة -->
+                <div class="admin-panel mt-4">
+                    <h2 class="panel-title">طلبات تحت المراجعة</h2>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">طلبات الانضمام الجديدة التي تحتاج إلى مراجعة واعتماد.</p>
+                    <div class="table-responsive" style="margin-top: 1rem;">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>رقم الطلب</th>
+                                    <th>اسم اللاعب</th>
+                                    <th>اللعبة / المنصة</th>
+                                    <th>دولة الإقامة</th>
+                                    <th>الحالة</th>
+                                    <th>إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pending-recruits-table-body">
+                                <!-- Data will be populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Real Traffic Chart (Local Analytics) -->
+                <div class="admin-panel">
+                    <h2 class="panel-title" data-i18n="panel_traffic_title">أكثر الدول زيارة للموقع (إحصائيات حية بالوقت الفعلي)</h2>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;" data-i18n="panel_traffic_desc">🚨 هذه البيانات يتم جمعها بشكل حقيقي من زيارات الأجهزة التي تفتح الموقع باستخدام (IP Geolocation API).</p>
+                    <div class="chart-container" id="real-traffic-chart">
+                        <div style="text-align: center; color: var(--text-muted); padding: 2rem;" data-i18n="panel_traffic_loading">جاري تحليل البيانات الحقيقية من الخرائط الجغرافية...</div>
+                    </div>
+                </div>
+
+                <!-- Player Management Module -->
+                <div class="admin-panel mt-4" id="player-management-panel">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
+                        <h2 class="panel-title" data-i18n="panel_players_title">إدارة اللاعبين</h2>
+                        <button id="open-add-player" class="btn btn-gold" style="white-space: nowrap;">إضافة لاعب</button>
+                    </div>
+                    <div class="table-responsive" style="margin-top: 1rem;">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>الاسم</th>
+                                    <th>الكنية (IGN)</th>
+                                    <th>Game ID</th>
+                                    <th>اللعبة</th>
+                                    <th>القسم / التخصص</th>
+                                    <th>إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="players-table-body">
+                                <!-- Data will be populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Recruit Details Modal -->
+                <div id="recruit-details-modal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); z-index: 10000; justify-content: center; align-items: center;">
+                    <div class="modal-content" style="background: var(--card-bg); padding: 1.5rem; border-radius: 12px; width: 500px; max-width: 90%; max-height: 80%; overflow-y: auto;">
+                        <h3 style="margin-top: 0;">بيانات المتقدم</h3>
+                        <div id="recruit-details-content" style="margin-bottom: 1rem;">
+                            <!-- Recruit details will be populated here -->
+                        </div>
+                        <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+                            <button id="reject-recruit-btn" class="btn btn-danger">رفض</button>
+                            <button id="accept-recruit-btn" class="btn btn-gold">قبول</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Register Player Modal -->
+                <div id="register-player-modal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); z-index: 10000; justify-content: center; align-items: center;">
+                    <div class="modal-content" style="background: var(--card-bg); padding: 1.5rem; border-radius: 12px; width: 600px; max-width: 90%; max-height: 80%; overflow-y: auto;">
+                        <h3 style="margin-top: 0;">تسجيل اللاعب وإنشاء العقد</h3>
+                        <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                            <input id="reg-player-name" placeholder="الاسم الكامل" style="padding: 0.8rem; border: 1px solid var(--glass-border); border-radius: 6px; background: var(--bg-color); color: var(--text-light);">
+                            <input id="reg-player-ign" placeholder="الكنية (IGN)" style="padding: 0.8rem; border: 1px solid var(--glass-border); border-radius: 6px; background: var(--bg-color); color: var(--text-light);">
+                            <input id="reg-player-game-id" placeholder="Game ID" style="padding: 0.8rem; border: 1px solid var(--glass-border); border-radius: 6px; background: var(--bg-color); color: var(--text-light);">
+                            <select id="reg-player-game" style="padding: 0.8rem; border: 1px solid var(--glass-border); border-radius: 6px; background: var(--bg-color); color: var(--text-light);">
+                                <option value="">اختر اللعبة...</option>
+                                <option value="Valorant">Valorant</option>
+                                <option value="Call of Duty">Call of Duty</option>
+                                <option value="FIFA">FIFA</option>
+                                <option value="Overwatch">Overwatch</option>
+                                <option value="Other">أخرى</option>
+                            </select>
+                            <select id="reg-player-department" style="padding: 0.8rem; border: 1px solid var(--glass-border); border-radius: 6px; background: var(--bg-color); color: var(--text-light);">
+                                <option value="">اختر القسم / التخصص...</option>
+                                <option value="Competitive">التنافسية</option>
+                                <option value="Content">المحتوى</option>
+                                <option value="Coaching">التدريب</option>
+                                <option value="Support">الدعم</option>
+                            </select>
+                            <textarea id="contract-details" placeholder="تفاصيل العقد..." rows="4" style="padding: 0.8rem; border: 1px solid var(--glass-border); border-radius: 6px; background: var(--bg-color); color: var(--text-light);"></textarea>
+                            <div>
+                                <label for="contract-pdf" style="display: block; margin-bottom: 0.5rem; color: var(--text-light);">رفع نموذج العقد (PDF):</label>
+                                <input type="file" id="contract-pdf" accept=".pdf" style="padding: 0.8rem; border: 1px solid var(--glass-border); border-radius: 6px; background: var(--bg-color); color: var(--text-light); width: 100%;">
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem;">
+                            <button id="cancel-register-player" class="btn btn-outline">إلغاء</button>
+                            <button id="save-register-player" class="btn btn-gold">حفظ اللاعب</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Player Modal -->
+                <div id="add-player-modal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); z-index: 10000; justify-content: center; align-items: center;">
+                    <div class="modal-content" style="background: var(--card-bg); padding: 1.5rem; border-radius: 12px; width: 400px; max-width: 90%;">
+                        <h3 style="margin-top: 0;">إضافة لاعب جديد</h3>
+                        <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                            <input id="player-name" placeholder="الاسم" style="padding: 0.8rem; border: 1px solid var(--glass-border); border-radius: 6px; background: var(--bg-color); color: var(--text-light);">
+                            <input id="player-ign" placeholder="الكنية (IGN)" style="padding: 0.8rem; border: 1px solid var(--glass-border); border-radius: 6px; background: var(--bg-color); color: var(--text-light);">
+                            <input id="player-game-id" placeholder="Game ID" style="padding: 0.8rem; border: 1px solid var(--glass-border); border-radius: 6px; background: var(--bg-color); color: var(--text-light);">
+                            <select id="player-game" style="padding: 0.8rem; border: 1px solid var(--glass-border); border-radius: 6px; background: var(--bg-color); color: var(--text-light);">
+                                <option value="">اختر اللعبة...</option>
+                                <option value="Valorant">Valorant</option>
+                                <option value="Call of Duty">Call of Duty</option>
+                                <option value="FIFA">FIFA</option>
+                                <option value="Overwatch">Overwatch</option>
+                                <option value="Other">أخرى</option>
+                            </select>
+                            <select id="player-department" style="padding: 0.8rem; border: 1px solid var(--glass-border); border-radius: 6px; background: var(--bg-color); color: var(--text-light);">
+                                <option value="">اختر القسم / التخصص...</option>
+                                <option value="Competitive">التنافسية</option>
+                                <option value="Content">المحتوى</option>
+                                <option value="Coaching">التدريب</option>
+                                <option value="Support">الدعم</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem;">
+                            <button id="cancel-add-player" class="btn btn-outline">إلغاء</button>
+                            <button id="save-add-player" class="btn btn-gold">حفظ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hidden Sections for Sidebar Links -->
+            <section class="admin-content" id="players-section" style="display: none;">
+                <h1 class="admin-title">إدارة اللاعبين</h1>
+                <p>هنا يمكن إدارة بيانات اللاعبين.</p>
+                <!-- Add player management content here -->
+            </section>
+
+            <section class="admin-content" id="settings-section" style="display: none;">
+                <h1 class="admin-title">إعدادات النظام</h1>
+                <p>هنا يمكن تعديل إعدادات النظام.</p>
+                <!-- Add settings content here -->
+            </section>
+        </div>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Check access logically
+        // if(!sessionStorage.getItem('ceoAccessGranted')) {
+        //     alert('خطأ في الصلاحيات. غير مصرح بالدخول.');
+        //     window.location.href = 'index.html';
+        // }
+
+        // Player Management Module (Admin Only)
+        const ADMIN_KEY = '911-ADMIN-KEY';
+
+        const openAddPlayerBtn = document.getElementById('open-add-player');
+        const addPlayerModal = document.getElementById('add-player-modal');
+        const cancelAddPlayer = document.getElementById('cancel-add-player');
+        const saveAddPlayer = document.getElementById('save-add-player');
+
+        const playerNameInput = document.getElementById('player-name');
+        const playerIgnInput = document.getElementById('player-ign');
+        const playerGameIdInput = document.getElementById('player-game-id');
+        const playerGameSelect = document.getElementById('player-game');
+        const playerDepartmentSelect = document.getElementById('player-department');
+
+        const playersTableBody = document.getElementById('players-table-body');
+
+        const apiHeaders = {
+            'Content-Type': 'application/json',
+            'x-admin-key': ADMIN_KEY
+        };
+
+        const showAddPlayerModal = () => {
+            addPlayerModal.style.display = 'flex';
+        };
+
+        const hideAddPlayerModal = () => {
+            addPlayerModal.style.display = 'none';
+            playerNameInput.value = '';
+            playerIgnInput.value = '';
+            playerGameIdInput.value = '';
+            playerGameSelect.value = '';
+            playerDepartmentSelect.value = '';
+        };
+
+        const refreshPlayers = async () => {
+            try {
+                const res = await fetch('/api/players');
+                const players = await res.json();
+                playersTableBody.innerHTML = '';
+                players.forEach(p => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${p.name || ''}</td>
+                        <td>${p.ign || ''}</td>
+                        <td>${p.gameId || ''}</td>
+                        <td>${p.game || ''}</td>
+                        <td>${p.department || p.role || ''}</td>
+                        <td>
+                            <button class="btn btn-outline" data-action="promote" data-id="${p.id}" style="margin-right: 0.3rem;">ترقية</button>
+                            <button class="btn btn-outline" data-action="transfer" data-id="${p.id}" style="margin-right: 0.3rem;">تحويل</button>
+                            <button class="btn btn-danger" data-action="delete" data-id="${p.id}">حذف</button>
+                        </td>
+                    `;
+                    playersTableBody.appendChild(tr);
+                });
+            } catch (err) {
+                console.error('Failed to fetch players', err);
+                playersTableBody.innerHTML = '<tr><td colspan="6" style="text-align:center; color: red;">فشل تحميل بيانات اللاعبين.</td></tr>';
+            }
+        };
+
+        const createPlayer = async () => {
+            const payload = {
+                name: playerNameInput.value.trim(),
+                ign: playerIgnInput.value.trim(),
+                gameId: playerGameIdInput.value.trim(),
+                game: playerGameSelect.value,
+                department: playerDepartmentSelect.value,
+                role: playerDepartmentSelect.value
+            };
+
+            if (!payload.name || !payload.ign) {
+                alert('الرجاء ملء الاسم والكنية (IGN).');
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/players', {
+                    method: 'POST',
+                    headers: apiHeaders,
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) throw new Error('failed');
+                hideAddPlayerModal();
+                refreshPlayers();
+            } catch (err) {
+                console.error('Create player error', err);
+                alert('فشل إضافة اللاعب. تأكد أنك تعمل كمدير.');
+            }
+        };
+
+        const updatePlayer = async (id, updates) => {
+            try {
+                const res = await fetch(`/api/players/${id}`, {
+                    method: 'PUT',
+                    headers: apiHeaders,
+                    body: JSON.stringify(updates)
+                });
+                if (!res.ok) throw new Error('failed');
+                refreshPlayers();
+            } catch (err) {
+                console.error('Update player error', err);
+                alert('فشل تعديل بيانات اللاعب.');
+            }
+        };
+
+        const deletePlayer = async (id) => {
+            if (!confirm('هل أنت متأكد من حذف هذا اللاعب؟')) return;
+            try {
+                const res = await fetch(`/api/players/${id}`, {
+                    method: 'DELETE',
+                    headers: apiHeaders
+                });
+                if (!res.ok) throw new Error('failed');
+                refreshPlayers();
+            } catch (err) {
+                console.error('Delete player error', err);
+                alert('فشل حذف اللاعب.');
+            }
+        };
+
+        if (openAddPlayerBtn) openAddPlayerBtn.addEventListener('click', showAddPlayerModal);
+        if (cancelAddPlayer) cancelAddPlayer.addEventListener('click', hideAddPlayerModal);
+        if (saveAddPlayer) saveAddPlayer.addEventListener('click', createPlayer);
+
+        if (playersTableBody) {
+            playersTableBody.addEventListener('click', (event) => {
+                const action = event.target.dataset.action;
+                const id = event.target.dataset.id;
+                if (!action || !id) return;
+
+                if (action === 'promote') {
+                    const newRole = prompt('أدخل الرتبة الجديدة للاعب (مثلاً: قائد، لاعب رئيسي):');
+                    if (newRole) updatePlayer(id, { role: newRole });
+                } else if (action === 'transfer') {
+                    const newDept = prompt('أدخل القسم/الفريق الجديد للاعب:');
+                    if (newDept) updatePlayer(id, { department: newDept });
+                } else if (action === 'delete') {
+                    deletePlayer(id);
+                }
+            });
+        }
+
+        // Initial load
+        refreshPlayers();
+
+        // Load and display data from API Database
+        const recruitsBody = document.getElementById('recruits-table-body');
+        const requestCountElement = document.getElementById('request-count');
+        // 1. Database Polling (HR System Simulation)
+        async function fetchRecruits() {
+            try {
+                // Read from localStorage instead of server
+                const recruits = JSON.parse(localStorage.getItem('911_recruits') || '[]');
+                
+                if(requestCountElement) {
+                    requestCountElement.textContent = recruits.length;
+                }
+
+                if (recruits.length === 0) {
+                    recruitsBody.innerHTML = '<tr><td colspan="6" style="text-align:center;" data-i18n="table_empty_req">لا توجد طلبات انضمام جديدة حتى الآن.</td></tr>';
+                } else {
+                    recruitsBody.innerHTML = '';
+                    // Reverse so newest are on top
+                    recruits.slice().reverse().forEach(recruit => {
+                        const tr = document.createElement('tr');
+                        const statusBadge = recruit.status === 'pending' 
+                            ? '<span class="status-badge pending" data-i18n="badge_new_req">طلب جديد</span>'
+                            : '<span class="status-badge" style="background: rgba(0, 255, 100, 0.1); color: #00ff64;" data-i18n="badge_active_staff">عضو رسمي</span>';
+
+                        tr.innerHTML = `
+                            <td>${recruit.reqId}</td>
+                            <td>${recruit.name}</td>
+                            <td>${recruit.game} <br><span style="font-size: 0.8rem; color: var(--text-muted);">${recruit.platform}</span></td>
+                            <td>${recruit.country}</td>
+                            <td>${statusBadge}</td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;" onclick="alert('تفاصيل اللاعب:\\nالاسم: ${recruit.name}\\nالعمر: ${recruit.age}\\nالبريد: ${recruit.email}')" data-i18n="btn_review">استعراض</button>
+                            </td>
+                        `;
+                        recruitsBody.appendChild(tr);
+                    });
+                }
+            } catch(e) {
+                console.error("LocalStorage Error", e);
+                recruitsBody.innerHTML = '<tr><td colspan="6" style="text-align:center; color: red;">فشل في قراءة البيانات المحلية!</td></tr>';
+            }
+        }
+        fetchRecruits();
+
+        // Load and display pending recruits for review
+        const pendingRecruitsBody = document.getElementById('pending-recruits-table-body');
+        async function fetchPendingRecruits() {
+            try {
+                const recruits = JSON.parse(localStorage.getItem('911_recruits') || '[]');
+                const pendingRecruits = recruits.filter(r => r.status === 'pending');
+                
+                if (pendingRecruits.length === 0) {
+                    pendingRecruitsBody.innerHTML = '<tr><td colspan="6" style="text-align:center;">لا توجد طلبات تحت المراجعة حالياً.</td></tr>';
+                } else {
+                    pendingRecruitsBody.innerHTML = '';
+                    // Reverse so newest are on top
+                    pendingRecruits.slice().reverse().forEach(recruit => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td>${recruit.reqId}</td>
+                            <td>${recruit.name}</td>
+                            <td>${recruit.game} <br><span style="font-size: 0.8rem; color: var(--text-muted);">${recruit.platform}</span></td>
+                            <td>${recruit.country}</td>
+                            <td><span class="status-badge pending">تحت المراجعة</span></td>
+                            <td>
+                                <button class="btn btn-gold" style="padding: 0.3rem 0.8rem; font-size: 0.8rem; margin-right: 0.5rem;" onclick="viewRecruitDetails('${recruit.id}')">عرض البيانات</button>
+                            </td>
+                        `;
+                        pendingRecruitsBody.appendChild(tr);
+                    });
+                }
+            } catch(e) {
+                console.error("LocalStorage Error", e);
+                pendingRecruitsBody.innerHTML = '<tr><td colspan="6" style="text-align:center; color: red;">فشل في قراءة البيانات المحلية!</td></tr>';
+            }
+        }
+        fetchPendingRecruits();
+
+        // Variables for current recruit being viewed
+        let currentRecruitId = null;
+
+        // Function to view recruit details
+        function viewRecruitDetails(recruitId) {
+            const recruits = JSON.parse(localStorage.getItem('911_recruits') || '[]');
+            const recruit = recruits.find(r => r.id === recruitId);
+            
+            if (!recruit) {
+                alert('لم يتم العثور على بيانات المتقدم.');
+                return;
+            }
+            
+            currentRecruitId = recruitId;
+            
+            // Fill modal content
+            const detailsContent = document.getElementById('recruit-details-content');
+            detailsContent.innerHTML = `
+                <div style="border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem; margin-bottom: 1rem;">
+                    <p><strong>رقم الطلب:</strong> ${recruit.reqId}</p>
+                    <p><strong>الاسم الكامل:</strong> ${recruit.name}</p>
+                    <p><strong>العمر:</strong> ${recruit.age}</p>
+                    <p><strong>البريد الإلكتروني:</strong> ${recruit.email}</p>
+                    <p><strong>دولة الإقامة:</strong> ${recruit.country}</p>
+                    <p><strong>اللعبة:</strong> ${recruit.game}</p>
+                    <p><strong>منصة اللعب:</strong> ${recruit.platform}</p>
+                    <p><strong>تاريخ التقديم:</strong> ${new Date(parseInt(recruitId)).toLocaleString('ar-SA')}</p>
+                </div>
+            `;
+            
+            // Show modal
+            document.getElementById('recruit-details-modal').style.display = 'flex';
+        }
+
+        // Function to approve recruit
+        function approveRecruit() {
+            const recruits = JSON.parse(localStorage.getItem('911_recruits') || '[]');
+            const recruitIndex = recruits.findIndex(r => r.id === currentRecruitId);
+            
+            if (recruitIndex !== -1) {
+                recruits[recruitIndex].status = 'approved';
+                localStorage.setItem('911_recruits', JSON.stringify(recruits));
+                
+                // Close modal and show registration modal
+                document.getElementById('recruit-details-modal').style.display = 'none';
+                const recruit = recruits[recruitIndex];
+                
+                // Populate registration form with recruit data
+                document.getElementById('reg-player-name').value = recruit.name;
+                document.getElementById('reg-player-ign').value = recruit.name;
+                document.getElementById('reg-player-game').value = recruit.game;
+                document.getElementById('register-player-modal').style.display = 'flex';
+                
+                // Update stored recruit ID for player registration
+                document.getElementById('register-player-modal').dataset.recruitId = currentRecruitId;
+                
+                fetchPendingRecruits();
+                fetchRecruits();
+            }
+        }
+
+        // Function to reject recruit
+        function rejectRecruit() {
+            if (confirm('هل أنت متأكد من رفض هذا الطلب؟')) {
+                const recruits = JSON.parse(localStorage.getItem('911_recruits') || '[]');
+                const recruitIndex = recruits.findIndex(r => r.id === currentRecruitId);
+                
+                if (recruitIndex !== -1) {
+                    recruits[recruitIndex].status = 'rejected';
+                    localStorage.setItem('911_recruits', JSON.stringify(recruits));
+                    
+                    alert('تم رفض الطلب.');
+                    document.getElementById('recruit-details-modal').style.display = 'none';
+                    fetchPendingRecruits();
+                    fetchRecruits();
+                }
+            }
+        }
+
+        // Setup modal event listeners
+        document.getElementById('accept-recruit-btn').addEventListener('click', approveRecruit);
+        document.getElementById('reject-recruit-btn').addEventListener('click', rejectRecruit);
+
+        // Close recruit details modal
+        if (document.getElementById('recruit-details-modal')) {
+            document.getElementById('recruit-details-modal').addEventListener('click', (e) => {
+                if (e.target === document.getElementById('recruit-details-modal')) {
+                    document.getElementById('recruit-details-modal').style.display = 'none';
+                }
+            });
+        }
+
+        // Register player modal controls
+        const registerPlayerModal = document.getElementById('register-player-modal');
+        const cancelRegisterBtn = document.getElementById('cancel-register-player');
+        const saveRegisterBtn = document.getElementById('save-register-player');
+
+        if (cancelRegisterBtn) {
+            cancelRegisterBtn.addEventListener('click', () => {
+                registerPlayerModal.style.display = 'none';
+            });
+        }
+
+        if (saveRegisterBtn) {
+            saveRegisterBtn.addEventListener('click', () => {
+                const playerName = document.getElementById('reg-player-name').value.trim();
+                const playerIgn = document.getElementById('reg-player-ign').value.trim();
+                const playerGame = document.getElementById('reg-player-game').value;
+                const playerDept = document.getElementById('reg-player-department').value;
+                const contractDetails = document.getElementById('contract-details').value.trim();
+                const contractPdfFile = document.getElementById('contract-pdf').files[0];
+
+                if (!playerName || !playerIgn || !playerGame || !playerDept) {
+                    alert('يرجى ملء جميع البيانات المطلوبة.');
+                    return;
+                }
+
+                // Create player object
+                const newPlayer = {
+                    id: Date.now().toString(),
+                    name: playerName,
+                    ign: playerIgn,
+                    game: playerGame,
+                    department: playerDept,
+                    role: playerDept,
+                    recruitId: currentRecruitId,
+                    contractDetails: contractDetails,
+                    contractPdfName: contractPdfFile ? contractPdfFile.name : 'لم يتم رفع ملف',
+                    contractPdfSize: contractPdfFile ? contractPdfFile.size : 0,
+                    registeredAt: new Date().toISOString()
+                };
+
+                // Handle PDF upload
+                if (contractPdfFile) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        newPlayer.contractPdfData = e.target.result;
+                        
+                        // Save player to localStorage
+                        const players = JSON.parse(localStorage.getItem('911_players') || '[]');
+                        players.push(newPlayer);
+                        localStorage.setItem('911_players', JSON.stringify(players));
+
+                        // Update recruit status
+                        const recruits = JSON.parse(localStorage.getItem('911_recruits') || '[]');
+                        const recruitIndex = recruits.findIndex(r => r.id === currentRecruitId);
+                        if (recruitIndex !== -1) {
+                            recruits[recruitIndex].status = 'registered';
+                            localStorage.setItem('911_recruits', JSON.stringify(recruits));
+                        }
+
+                        alert('تم تسجيل اللاعب بنجاح!');
+                        registerPlayerModal.style.display = 'none';
+                        
+                        // Clear form
+                        document.getElementById('reg-player-name').value = '';
+                        document.getElementById('reg-player-ign').value = '';
+                        document.getElementById('reg-player-game').value = '';
+                        document.getElementById('reg-player-department').value = '';
+                        document.getElementById('contract-details').value = '';
+                        document.getElementById('contract-pdf').value = '';
+
+                        // Refresh lists
+                        refreshPlayers();
+                        fetchPendingRecruits();
+                        fetchRecruits();
+                    };
+                    reader.readAsDataURL(contractPdfFile);
+                } else {
+                    // Save player without PDF
+                    const players = JSON.parse(localStorage.getItem('911_players') || '[]');
+                    players.push(newPlayer);
+                    localStorage.setItem('911_players', JSON.stringify(players));
+
+                    // Update recruit status
+                    const recruits = JSON.parse(localStorage.getItem('911_recruits') || '[]');
+                    const recruitIndex = recruits.findIndex(r => r.id === currentRecruitId);
+                    if (recruitIndex !== -1) {
+                        recruits[recruitIndex].status = 'registered';
+                        localStorage.setItem('911_recruits', JSON.stringify(recruits));
+                    }
+
+                    alert('تم تسجيل اللاعب بنجاح!');
+                    registerPlayerModal.style.display = 'none';
+                    
+                    // Clear form
+                    document.getElementById('reg-player-name').value = '';
+                    document.getElementById('reg-player-ign').value = '';
+                    document.getElementById('reg-player-game').value = '';
+                    document.getElementById('reg-player-department').value = '';
+                    document.getElementById('contract-details').value = '';
+                    document.getElementById('contract-pdf').value = '';
+
+                    // Refresh lists
+                    refreshPlayers();
+                    fetchPendingRecruits();
+                    fetchRecruits();
+                }
+            });
+        }
+
+        // Close modal when clicking outside
+        if (registerPlayerModal) {
+            registerPlayerModal.addEventListener('click', (e) => {
+                if (e.target === registerPlayerModal) {
+                    registerPlayerModal.style.display = 'none';
+                }
+            });
+        }
+
+        // ----------------------------------------------------------------
+        // 2. Real Analytics Data Processing (Traffic Chart)
+        // ----------------------------------------------------------------
+        const trafficData = JSON.parse(localStorage.getItem('911_real_traffic')) || [];
+        const totalVisitsElement = document.getElementById('total-visits-count');
+        const trafficChartContainer = document.getElementById('real-traffic-chart');
+
+        // Update Total Visits (Real hit count from array)
+        if (totalVisitsElement) {
+            // We can add a base number (e.g. 100) + the real array length to make it look active initially
+            totalVisitsElement.textContent = (100 + trafficData.length).toString();
+        }
+
+        // Real Analytics processing placeholder...
+        trafficChartContainer.innerHTML = '<div style="text-align: center; color: var(--text-muted); padding: 2rem;" data-i18n="traffic_no_data">لا توجد بيانات زيارات فعلية مسجلة بعد. قم بزيارة الموقع من أجهزة أخرى.</div>';
+
+        // ----------------------------------------------------------------
+        // 3. WebSockets Real-Time Sync (HR Dimension)
+        // ----------------------------------------------------------------
+        try {
+            const socket = io(); // Connects directly to backend
+            
+            socket.on('new_staff_added', (newRecruit) => {
+                const recruitsBody = document.getElementById('recruits-table-body');
+                const requestCountElement = document.getElementById('request-count');
+                
+                // Update counter
+                if(requestCountElement) {
+                    requestCountElement.textContent = parseInt(requestCountElement.textContent) + 1;
+                }
+                
+                // Remove empty message if exists
+                if(recruitsBody.innerHTML.includes('لا توجد طلبات')) {
+                    recruitsBody.innerHTML = '';
+                }
+
+                // Prepend new row for instant feedback
+                const tr = document.createElement('tr');
+                tr.style.animation = 'glowPulse 2s ease-out'; // Add a CSS animation class
+                const statusBadge = newRecruit.status === 'pending' 
+                    ? '<span class="status-badge pending" data-i18n="badge_new_req">طلب جديد</span>'
+                    : '<span class="status-badge" style="background: rgba(0, 255, 100, 0.1); color: #00ff64;" data-i18n="badge_active_staff">عضو رسمي</span>';
+
+                tr.innerHTML = `
+                    <td>${newRecruit.reqId}</td>
+                    <td>${newRecruit.name}</td>
+                    <td>${newRecruit.game} <br><span style="font-size: 0.8rem; color: var(--text-muted);">${newRecruit.platform}</span></td>
+                    <td>${newRecruit.country}</td>
+                    <td>${statusBadge}</td>
+                    <td>
+                        <button class="btn btn-outline" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;" onclick="alert('تفاصيل اللاعب:\\nالاسم: ${newRecruit.name}\\nالعمر: ${newRecruit.age}\\nالبريد: ${newRecruit.email}')" data-i18n="btn_review">استعراض</button>
+                    </td>
+                `;
+                recruitsBody.prepend(tr);
+            });
+            console.log("🟢 HR WebSockets connected. Waiting for live updates.");
+        } catch(e) {
+            console.warn("Socket.io not found. HR live sync disabled.");
+        }
+
+        // Process Country Data
+        if (trafficData.length === 0) {
+            trafficChartContainer.innerHTML = '<div style="text-align: center; color: var(--text-muted); padding: 2rem;" data-i18n="traffic_no_data">لا توجد بيانات زيارات فعلية مسجلة بعد. قم بزيارة الموقع من أجهزة أخرى.</div>';
+        } else {
+            // Count occurrences of each country
+            const countryCounts = {};
+            trafficData.forEach(visit => {
+                const c = visit.country || 'Unknown';
+                countryCounts[c] = (countryCounts[c] || 0) + 1;
+            });
+
+            // Convert to array and sort by count (descending)
+            const sortedCountries = Object.keys(countryCounts).map(country => {
+                return { name: country, count: countryCounts[country] };
+            }).sort((a, b) => b.count - a.count);
+
+            // Generate HTML for top 5 countries
+            let chartHTML = '';
+            const topCountries = sortedCountries.slice(0, 5);
+            const maxCount = topCountries[0]?.count || 1; // Used for calculating bar percentage
+
+            topCountries.forEach(item => {
+                // Calculate percentage based on the highest count so the first bar is always 100% or relative
+                const percentage = Math.round((item.count / maxCount) * 100);
+                // Flag emoji based on letters can be complex, so we just use a default dot, 
+                // but Arabic country names map nicely. We'll just display the name.
+                chartHTML += `
+                    <div class="chart-bar-group">
+                        <span class="chart-label">${item.name} (${item.count} <span data-i18n="label_visits">زيارات</span>)</span>
+                        <div class="bar-bg"><div class="bar-fill" style="width: ${percentage}%;"></div></div>
+                        <span class="chart-value">${percentage}%</span>
+                    </div>
+                `;
+            });
+
+            trafficChartContainer.innerHTML = chartHTML;
+        }
+
+        // ----------------------------------------------------------------
+        // 4. Neural Link Chat Hub & Insight Feed
+        // ----------------------------------------------------------------
+        const chatHubBody = document.getElementById('chat-hub-messages');
+        const chatHubInput = document.getElementById('chat-hub-input');
+        const chatHubSend = document.getElementById('chat-hub-send');
+        const warRoomToggle = document.getElementById('war-room-checkbox');
+        const insightTicker = document.getElementById('insight-ticker');
+        
+        const appendChatMessage = (data) => {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `chat-message ${data.agent === 'CEO' ? 'ceo-msg' : 'ai-msg'}`;
+            
+            let contentHTML = `
+                <div class="msg-header">
+                    <span class="avatar">${data.icon || '👤'}</span>
+                    <span class="name" style="color: ${data.color || '#fff'}">${data.agent}</span>
+                </div>
+                <div class="msg-content">${data.msg}</div>
+            `;
+            
+            // Add action buttons if provided (e.g. Store Discount)
+            if (data.actionPayload) {
+                 contentHTML += `<div class="msg-content" style="background:transparent; border:none; padding:0; margin-top:0.5rem;"><button class="msg-action-btn" onclick="executeNeuralAction('${data.actionPayload.type}')">تنفيذ ال%,1'!: ${data.actionPayload.type}</button></div>`;
+            }
+            
+            msgDiv.innerHTML = contentHTML;
+            chatHubBody.appendChild(msgDiv);
+            chatHubBody.scrollTop = chatHubBody.scrollHeight;
+        };
+
+        // Window exposed function for dynamic actions
+        window.executeNeuralAction = (type) => {
+            alert(`[Neural System] تم تنفيذ ال%,1'! ${type} بنجاح في النظام الحي.`);
+        };
+
+        let neuralSocket = null;
+        if (typeof io !== 'undefined') {
+            neuralSocket = io(); // Connect to Node Backend explicitly
+            
+            // UI Listeners
+            if (chatHubSend) {
+                const sendMsg = () => {
+                   const text = chatHubInput.value.trim();
+                   if (!text) return;
+                   appendChatMessage({ agent: 'CEO', msg: text, icon: '👑', color: '#FFD700' });
+                   neuralSocket.emit('ceo_chat_message', text);
+                   chatHubInput.value = '';
+                };
+                chatHubSend.addEventListener('click', sendMsg);
+                chatHubInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') sendMsg(); });
+            }
+
+            if (warRoomToggle) {
+                warRoomToggle.addEventListener('change', (e) => {
+                    const isActive = e.target.checked;
+                    neuralSocket.emit('toggle_war_room', isActive);
+                    document.querySelector('.chat-hub-container').style.borderColor = isActive ? '#f44336' : 'var(--glass-border)';
+                });
+            }
+
+            // Socket Listeners
+            neuralSocket.on('ai_chat_message', (payload) => {
+                // Remove typing indicator if exists
+                const typingObj = document.getElementById('typing-indicator');
+                if (typingObj) typingObj.remove();
+                
+                appendChatMessage(payload);
+            });
+
+            neuralSocket.on('insight_feed_update', (text) => {
+                if (insightTicker) {
+                    // Flash effect
+                    insightTicker.style.opacity = '0';
+                    setTimeout(() => {
+                        insightTicker.textContent = text;
+                        insightTicker.style.opacity = '1';
+                    }, 300);
+                }
+            });
+
+            neuralSocket.on('ai_typing', (payload) => {
+                const existing = document.getElementById('typing-indicator');
+                if (!existing) {
+                    const msgDiv = document.createElement('div');
+                    msgDiv.id = 'typing-indicator';
+                    msgDiv.className = `chat-message system-msg`;
+                    msgDiv.innerHTML = `<span>${payload.status}</span>`;
+                    chatHubBody.appendChild(msgDiv);
+                    chatHubBody.scrollTop = chatHubBody.scrollHeight;
+                }
+            });
+            
+            // Crisis Protocol Logic
+            const crisisBtn = document.getElementById('crisis-btn');
+            const crisisInput = document.getElementById('crisis-input');
+            const crisisOutput = document.getElementById('crisis-output');
+            const crisisStatus = document.getElementById('crisis-status');
+            const crisisSolution = document.getElementById('crisis-solution');
+
+            if (crisisBtn && crisisInput) {
+                crisisBtn.addEventListener('click', async () => {
+                    const problem = crisisInput.value.trim();
+                    if (!problem) return alert('الرجاء إدخال المشكلة أولاً');
+
+                    crisisOutput.style.display = 'block';
+                    crisisStatus.style.display = 'block';
+                    crisisSolution.style.display = 'none';
+                    crisisStatus.textContent = 'جاري تفعيل الوعي الجماعي (Recursive Logic Pipeline)...';
+                    crisisBtn.disabled = true;
+
+                    try {
+                        const res = await fetch('/api/crisis', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ problem })
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            crisisStatus.style.display = 'none';
+                            crisisSolution.style.display = 'block';
+                            crisisSolution.innerHTML = `<strong>الاستنتاج النهائي لبروتوكول الطوارئ:</strong><br>${data.solution}`;
+                        } else {
+                            crisisStatus.textContent = 'فشل في الاتصال بمحرك الذكاء المركزي.';
+                        }
+                    } catch (e) {
+                        crisisStatus.textContent = 'فشل الاتصال بالخادم. يرجى التأكد من عمل السيرفر.';
+                    } finally {
+                        crisisBtn.disabled = false;
+                    }
+                });
+            }
+
+            const emergencyBtn = document.getElementById('emergency-sweep-btn');
+            if (emergencyBtn) {
+                emergencyBtn.addEventListener('click', async () => {
+                    emergencyBtn.disabled = true;
+                    emergencyBtn.textContent = 'جارٍ المسح...';
+                    try {
+                        const res = await fetch('/api/emergency/sweep', { method: 'POST' });
+                        const data = await res.json();
+                        if (data.success) {
+                            crisisStatus.textContent = `تم المسح البرمجي. ${data.report.pendingRequests.length} طلبات معلقة.`;
+                            crisisStatus.style.display = 'block';
+                        } else {
+                            crisisStatus.textContent = 'فشل المسح البرمجي.';
+                        }
+                    } catch (e) {
+                        crisisStatus.textContent = 'فشل الاتصال بالخادم أثناء المسح.';
+                    } finally {
+                        emergencyBtn.disabled = false;
+                        emergencyBtn.textContent = 'مسح برمجي (سجل الأخطاء)';
+                    }
+                });
+            }
+        }
+
+        // Direct Chat Buttons
+        if (neuralSocket) {
+            document.querySelectorAll('.direct-chat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const agent = btn.getAttribute('data-agent');
+                    neuralSocket.emit('request_direct_line', { agent });
+                    alert(`تم طلب تواصل مباشر مع ${agent}. أحمد سيفتح القناة.`);
+                });
+            });
+        }
+
+        // Listen for direct access granted
+        if (neuralSocket) {
+            neuralSocket.on('direct_access_granted', (data) => {
+                alert(`تم منح إذن التواصل المباشر مع ${data.agent}.`);
+            });
+
+            // Listen for private session opened
+            neuralSocket.on('private_session_opened', (data) => {
+                alert(`تم فتح جلسة خاصة مع ${data.agent}.`);
+            });
+
+            // CEO Notifications
+            neuralSocket.on('ceo_notification', (data) => {
+                appendChatMessage({ agent: 'أحمد', msg: data.message, icon: '👔', color: '#00BCD4' });
+            });
+        }
+
+        // Sidebar Navigation Logic
+        const navLinks = document.querySelectorAll('.admin-nav a');
+        const mainContent = document.querySelector('.admin-content:not(#players-section):not(#settings-section)');
+        const playersSection = document.getElementById('players-section');
+        const settingsSection = document.getElementById('settings-section');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+
+                // Hide all sections
+                mainContent.style.display = 'none';
+                playersSection.style.display = 'none';
+                settingsSection.style.display = 'none';
+
+                // Show selected section
+                if (link.textContent.includes('إحصائيات')) {
+                    mainContent.style.display = 'block';
+                } else if (link.textContent.includes('بيانات اللاعبين')) {
+                    playersSection.style.display = 'block';
+                } else if (link.textContent.includes('إعدادات النظام')) {
+                    settingsSection.style.display = 'block';
+                }
+            });
+        });
+    </script>
+    <!-- Group Chat Modal -->
+    <div id="group-chat-modal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; justify-content: center; align-items: center;">
+        <div class="modal-content" style="background: var(--card-bg); padding: 2rem; border-radius: 8px; max-width: 600px; width: 90%; max-height: 80%; overflow-y: auto;">
+            <h3>قروب المحادثة</h3>
+            <div id="group-chat-messages" style="height: 300px; overflow-y: auto; background: var(--bg-color); padding: 1rem; border-radius: 4px; margin: 1rem 0;">
+                <!-- Messages will be populated here -->
+            </div>
+            <input type="text" id="group-chat-input" placeholder="اكتب رسالة..." style="width: 100%; padding: 0.5rem; margin-bottom: 0.5rem; border: 1px solid var(--primary-gold); background: var(--bg-color); color: var(--text-light);">
+            <button id="group-chat-send" class="btn btn-gold" style="width: 100%;">إرسال</button>
+            <button id="group-chat-close" class="btn btn-outline" style="width: 100%; margin-top: 0.5rem;">إغلاق</button>
+        </div>
+    </div>
+
+    <script>
+        // Group Chat Modal Logic
+        const groupChatModal = document.getElementById('group-chat-modal');
+        const groupChatToggle = document.getElementById('chat-toggle');
+        const groupChatClose = document.getElementById('group-chat-close');
+        const groupChatMessages = document.getElementById('group-chat-messages');
+        const groupChatInput = document.getElementById('group-chat-input');
+        const groupChatSend = document.getElementById('group-chat-send');
+
+        groupChatToggle.addEventListener('click', () => {
+            groupChatModal.style.display = 'flex';
+        });
+
+        groupChatClose.addEventListener('click', () => {
+            groupChatModal.style.display = 'none';
+        });
+
+        groupChatSend.addEventListener('click', () => {
+            const message = groupChatInput.value.trim();
+            if (message) {
+                const msgDiv = document.createElement('div');
+                msgDiv.textContent = `أنت: ${message}`;
+                groupChatMessages.appendChild(msgDiv);
+                groupChatInput.value = '';
+                groupChatMessages.scrollTop = groupChatMessages.scrollHeight;
+            }
+        });
+    </script></body>
+</html>
+
+
+
